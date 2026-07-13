@@ -2,11 +2,28 @@ document.documentElement.classList.add('js');
 
 const rootFrom = element => element.ownerDocument.documentElement.dataset.root || './';
 
+const menuModels = [
+  ['utilitarias', 'ct-100-es', '69307b01e5a1c8e8d430d1da_04.1 CT 100.webp', 'CT 100 ES', 'USD 1.679'],
+  ['utilitarias', 'platina-100', '69307a6c9492948b5c7a6418_03.1. PLATINA 100.webp', 'PLATINA 100', 'USD 1.859'],
+  ['utilitarias', 'ct-125-pro', '69307ea5a1847e392577450b_02. CT125.webp', 'CT 125 PRO', 'USD 1.999'],
+  ['utilitarias', 'discover-125-st', '69307b68c3d1e547e9bfc6c6_05. DISCOVER 125.webp', 'DISCOVER 125 ST', 'USD 2.299'],
+  ['deportivas', 'pulsar-n125', '6a1a0f37b1281a9ad6bd332c_PULSAR N125.webp', 'PULSAR N125', 'USD 2.549'],
+  ['deportivas', 'pulsar-ns-160', '6a46c3e023690c60e9623c71_HIGHLIGHTS_160UG copia (1).webp', 'PULSAR NS 160', 'USD 3.699'],
+  ['deportivas', 'pulsar-180-fi', '69307c538bd2509fddd4cc29_07. PULSAR 180 FI.webp', 'PULSAR 180 FI', 'USD 2.699'],
+  ['deportivas', 'pulsar-ns-200', '6a1a0f4da5e9ac44f04e00f9_PUNTOS NS200.webp', 'PULSAR NS 200', 'USD 4.999'],
+  ['deportivas', 'pulsar-ns-200-fi', '69307964073495e7db6679c5_10.1 PULSAR NS 200FI.webp', 'PULSAR NS 200 FI', 'USD 5.549'],
+  ['deportivas', 'pulsar-n250', '69307ca27df5c3f65db7100d_11. PULSAR N250.webp', 'PULSAR N250', 'USD 5.199'],
+  ['deportivas', 'pulsar-ns400z', '6941de68a13f56fbcfc935c3_ns400z.webp', 'PULSAR NS400Z', 'USD 6.999'],
+  ['sport-touring', 'dominar-250', '69307cca5b5a37a6b2d10b56_12.1. DOMINAR 250.webp', 'DOMINAR 250', 'USD 5.289'],
+  ['sport-touring', 'dominar-400', '69307d0fcdd677e3d38c3d8c_13.1 DOMINAR 400.webp', 'DOMINAR 400', 'USD 7.169']
+];
+
 class SiteHeader extends HTMLElement {
   connectedCallback() {
     const root = rootFrom(this);
     const links = `<a href="${root}modelos/">Modelos</a><a href="${root}empresa/">Empresa</a><a href="${root}blog/">Blog</a><a href="${root}servicios/">Centro de Atención</a><a href="${root}cotizar/">Cotizar</a>`;
-    this.innerHTML = `<header class="site-header"><div class="container nav-row"><a class="brand" href="${root}" aria-label="Bajaj Ecuador, inicio"><img src="${root}logo.svg" alt="Bajaj"></a><nav class="desktop-nav" aria-label="Navegación principal"><button class="nav-link" type="button" data-menu-trigger aria-expanded="false">Modelos</button><a href="${root}empresa/">Empresa</a><a href="${root}blog/">Blog</a><a href="${root}servicios/">Centro de Atención</a></nav><a class="button button--blue quote-nav" href="${root}cotizar/">Cotizar</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span class="sr-only">Abrir menú</span></button></div><div class="mega-menu" data-menu inert><div class="container mega-grid"><a href="${root}categorias/utilitarias/">Utilitarias</a><a href="${root}categorias/deportivas/">Deportivas</a><a href="${root}categorias/sport-touring/">Sport Touring</a><a href="${root}modelos/">Ver todos los modelos</a></div></div><nav class="mobile-panel" id="mobile-menu" aria-label="Menú móvil" inert>${links}</nav></header>`;
+    const cards = menuModels.map(([category, slug, image, name, price]) => `<a class="catalog-card" data-model-card data-category="${category}" href="${root}cotizar/${slug}/"${category === 'utilitarias' ? '' : ' hidden'}><img src="${root}Bajaj Ecuador_files/${image}" alt="Motocicleta Bajaj ${name}"><div><h3>${name}</h3><p>${price}</p></div></a>`).join('');
+    this.innerHTML = `<header class="site-header"><div class="container nav-row"><a class="brand" href="${root}" aria-label="Bajaj Ecuador, inicio"><img src="${root}logo.svg" alt="Bajaj"></a><nav class="desktop-nav" aria-label="Navegación principal"><button class="nav-link nav-models" type="button" data-menu-trigger aria-expanded="false">Modelos<img src="${root}Bajaj Ecuador_files/68d45006e42304feb74e3125_Arrow_Down.svg" alt=""></button><a href="${root}empresa/">Empresa</a><a href="${root}blog/">Blog</a><a href="${root}servicios/">Centro de Atención</a></nav><a class="button button--blue quote-nav" href="${root}cotizar/">Cotizar</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span class="sr-only">Abrir menú</span></button></div><div class="mega-menu" data-menu inert><div class="container mega-menu__inner" data-model-tabs><div class="models-tabs mega-tabs" role="tablist" aria-label="Categorías de modelos"><button class="is-active" type="button" role="tab" data-model-filter="utilitarias" aria-selected="true">Utilitarias</button><button type="button" role="tab" data-model-filter="deportivas" aria-selected="false">Deportivas</button><button type="button" role="tab" data-model-filter="sport-touring" aria-selected="false">Sport Touring</button></div><div class="mega-model-grid">${cards}</div></div></div><nav class="mobile-panel" id="mobile-menu" aria-label="Menú móvil" inert>${links}</nav></header>`;
   }
 }
 
@@ -50,7 +67,6 @@ function setOpen(trigger, panel, open) {
   trigger.setAttribute('aria-expanded', String(open));
   panel.inert = !open;
   panel.classList.toggle('is-open', open);
-  if (open && trigger.matches('[data-menu-trigger]')) requestAnimationFrame(() => panel.querySelector('a')?.focus());
 }
 
 function initNavigation() {
@@ -103,17 +119,19 @@ function initScrollers() {
   }));
 }
 
-function initFilters() {
-  const buttons = document.querySelectorAll('[data-filter]');
-  buttons.forEach(button => button.addEventListener('click', () => {
-    const value = button.dataset.filter;
-    buttons.forEach(option => {
-      const active = option === button;
-      option.classList.toggle('button--blue', active);
-      option.setAttribute('aria-pressed', String(active));
-    });
-    document.querySelectorAll('[data-category]').forEach(card => { card.hidden = value !== 'todas' && card.dataset.category !== value; });
-  }));
+function initModelTabs() {
+  document.querySelectorAll('[data-model-tabs]').forEach(tabs => {
+    const buttons = tabs.querySelectorAll('[data-model-filter]');
+    const cards = tabs.querySelectorAll('[data-model-card]');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      buttons.forEach(option => {
+        const active = option === button;
+        option.classList.toggle('is-active', active);
+        option.setAttribute('aria-selected', String(active));
+      });
+      cards.forEach(card => { card.hidden = button.dataset.modelFilter !== 'todas' && card.dataset.category !== button.dataset.modelFilter; });
+    }));
+  });
 }
 
 function initQuoteForms() {
@@ -131,7 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initReveal();
   initScrollers();
-  initFilters();
+  initModelTabs();
   initQuoteForms();
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.home-video').forEach(video => video.pause());
 });
