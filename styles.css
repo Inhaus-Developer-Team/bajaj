@@ -89,6 +89,28 @@ button, input, select, textarea { font: inherit; }
 .filter-bar { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 2rem; }
 .model-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 
+/* Quote experience */
+.quote-intro { max-width: 62rem; margin-bottom: 2rem; color: var(--muted); font-size: 1.1rem; line-height: 1.6; }
+.quote-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(24rem, .8fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.quote-model { position: sticky; top: 2rem; }
+.quote-model > p:first-child { margin: 0 0 .75rem; color: var(--blue); font-weight: 700; text-transform: uppercase; }
+.quote-model h1, .quote-panel h2 { margin: 0; font-style: italic; line-height: .95; text-transform: uppercase; }
+.quote-model h1 { font-size: clamp(3rem, 6vw, 6.5rem); letter-spacing: -.05em; }
+.quote-model img { margin-top: 2rem; aspect-ratio: 1.4; object-fit: contain; background: var(--paper); }
+.quote-price { margin: 1.25rem 0 0; font-size: clamp(1.6rem, 3vw, 2.5rem); font-weight: 800; }
+.quote-panel { padding: clamp(1.5rem, 4vw, 3rem); background: var(--paper); }
+.quote-panel h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+.quote-panel > p { color: var(--muted); line-height: 1.6; }
+.quote-form { display: grid; gap: 1rem; margin-top: 2rem; }
+.quote-form label { display: grid; gap: .5rem; font-weight: 700; }
+.quote-form input, .quote-form select { width: 100%; min-height: 3rem; padding: .7rem .8rem; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+.quote-form input:user-invalid, .quote-form select:user-invalid { border-color: #b42318; }
+.quote-form .consent { grid-template-columns: auto 1fr; align-items: center; font-weight: 400; line-height: 1.4; }
+.quote-form .consent input { width: 1.25rem; min-height: 1.25rem; margin: 0; }
+.quote-form .button { min-height: 3rem; }
+.form-success { margin: 0; padding: 1rem; color: var(--white); background: var(--blue); font-weight: 700; line-height: 1.5; }
+.form-success[hidden] { display: none; }
+
 /* Model details */
 .model-detail { background: var(--paper); }
 .model-hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(19rem, .65fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
@@ -154,6 +176,8 @@ button, input, select, textarea { font: inherit; }
   .model-hero__media { min-height: 0; }
   .model-summary { position: static; }
   .model-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quote-layout { grid-template-columns: 1fr; }
+  .quote-model { position: static; }
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
