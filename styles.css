@@ -145,6 +145,33 @@ button, input, select, textarea { font: inherit; }
 .manifesto { color: var(--white); background: var(--blue); }
 .manifesto h2 { max-width: 24ch; margin: 1rem 0 0; font-size: clamp(2.5rem, 5.5vw, 6.5rem); font-style: italic; line-height: .95; letter-spacing: -.035em; text-transform: uppercase; }
 
+/* Company and services */
+.editorial-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(24rem, 1fr); min-height: min(46rem, calc(100vh - 5rem)); color: var(--white); background: var(--blue-dark); }
+.editorial-hero__copy { align-self: center; padding: clamp(3rem, 7vw, 7rem) max(1rem, calc((100vw - var(--container)) / 2)); padding-right: clamp(2rem, 6vw, 6rem); }
+.editorial-hero__copy > p { margin: 0 0 1rem; font-weight: 700; text-transform: uppercase; }
+.editorial-hero h1 { max-width: 10ch; margin: 0 0 2rem; font-size: clamp(3.5rem, 8vw, 8rem); font-style: italic; line-height: .86; letter-spacing: -.055em; text-transform: uppercase; }
+.editorial-hero__copy p:last-of-type { max-width: 48ch; line-height: 1.6; }
+.editorial-hero__media { min-height: 28rem; overflow: hidden; }
+.editorial-hero__media img { height: 100%; object-fit: cover; }
+.story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.story-grid__copy { display: grid; align-content: center; padding: clamp(2.5rem, 7vw, 7rem); }
+.story-grid__copy > p:first-child { margin: 0 0 .75rem; color: var(--blue); font-weight: 700; text-transform: uppercase; }
+.story-grid__copy h2 { max-width: 13ch; margin: 0 0 1.5rem; font-size: clamp(2.75rem, 6vw, 6rem); font-style: italic; line-height: .9; letter-spacing: -.045em; text-transform: uppercase; }
+.story-grid__copy p { max-width: 56ch; line-height: 1.65; }
+.story-grid__media { min-height: 34rem; overflow: hidden; }
+.story-grid__media img { height: 100%; object-fit: cover; }
+.story-grid:nth-child(even) .story-grid__media { order: 2; }
+.story-grid:nth-child(even) .story-grid__copy { background: var(--paper); }
+.story-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+.service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.service-card { padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--paper); border-top: .4rem solid var(--blue); }
+.service-card h2 { margin: 0 0 1rem; font-size: clamp(1.75rem, 3vw, 2.75rem); font-style: italic; line-height: .95; text-transform: uppercase; }
+.service-card p { margin: 0; color: var(--muted); line-height: 1.65; }
+.location-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end; padding: clamp(2rem, 5vw, 4rem); color: var(--white); background: var(--blue); }
+.location-card h2 { max-width: 14ch; margin: 0 0 1rem; font-size: clamp(2.75rem, 6vw, 6rem); font-style: italic; line-height: .9; text-transform: uppercase; }
+.location-card address { font-style: normal; line-height: 1.6; }
+.location-card .story-actions { justify-content: flex-end; }
+
 /* FAQ */
 .faq details { border-top: 1px solid var(--line); }
 .faq details:last-child { border-bottom: 1px solid var(--line); }
@@ -179,12 +206,19 @@ button, input, select, textarea { font: inherit; }
   .model-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .quote-layout { grid-template-columns: 1fr; }
   .quote-model { position: static; }
+  .editorial-hero { grid-template-columns: 1fr; }
+  .editorial-hero__media { min-height: 24rem; }
+  .service-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 48rem) {
   .section { padding-block: 4rem; }
-  .category-grid, .support-grid, .footer-grid { grid-template-columns: 1fr; }
+  .category-grid, .support-grid, .story-grid, .footer-grid { grid-template-columns: 1fr; }
+  .story-grid:nth-child(even) .story-grid__media { order: 0; }
+  .story-grid__media { min-height: 22rem; }
+  .location-card { grid-template-columns: 1fr; align-items: start; }
+  .location-card .story-actions { justify-content: flex-start; }
   .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spec-grid div:nth-child(3) { border-left: 0; }
   .spec-grid div:nth-child(n + 3) { border-top: 1px solid var(--line); }
