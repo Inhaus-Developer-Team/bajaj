@@ -194,6 +194,8 @@ function initQuoteForms() {
       el.addEventListener('change', syncFields);
       el.addEventListener('input', syncFields);
     });
+    // Sync default options immediately on load
+    syncFields();
 
     // 3. Payment Method (Forma de Pago) Toggle for Credit Fields
     const paymentSelect = form.querySelector('[name="forma_pago"]');
@@ -225,16 +227,18 @@ function initQuoteForms() {
         // ponytail: Naive regex validation for email. Doesn't verify MX records or local part requirements.
         const isValid = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(val);
         if (val === '') {
-          emailInput.className = 'text-field';
+          emailInput.classList.remove('is-valid', 'is-invalid');
           if (emailMsg) emailMsg.textContent = '';
         } else if (isValid) {
-          emailInput.className = 'text-field is-valid';
+          emailInput.classList.add('is-valid');
+          emailInput.classList.remove('is-invalid');
           if (emailMsg) {
             emailMsg.textContent = 'Email válido';
             emailMsg.style.color = '#28a745';
           }
         } else {
-          emailInput.className = 'text-field is-invalid';
+          emailInput.classList.add('is-invalid');
+          emailInput.classList.remove('is-valid');
           if (emailMsg) {
             emailMsg.textContent = 'Email inválido';
             emailMsg.style.color = '#dc3545';
@@ -264,28 +268,19 @@ function initQuoteForms() {
         const emailIsValid = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(emailVal);
         if (!emailIsValid) {
           formIsValid = false;
-          emailInput.className = 'text-field is-invalid';
+          emailInput.classList.add('is-invalid');
+          emailInput.classList.remove('is-valid');
           emailInput.focus();
           return;
         }
       }
 
       if (formIsValid) {
-        const successMsg = form.querySelector('[data-form-success]') || form.parentElement.querySelector('[data-form-success]');
+        const successMsg = form.parentElement.querySelector('[data-form-success]');
         if (successMsg) {
           successMsg.hidden = false;
         }
-
-        // ponytail: Hiding direct children of the form to keep the success message visible when it is nested.
-        if (successMsg && form.contains(successMsg)) {
-          Array.from(form.children).forEach(child => {
-            if (child !== successMsg) {
-              child.style.display = 'none';
-            }
-          });
-        } else {
-          form.style.display = 'none';
-        }
+        form.style.display = 'none';
       }
     });
 
