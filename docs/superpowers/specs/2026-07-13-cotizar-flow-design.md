@@ -39,9 +39,10 @@ To remain DRY and avoid duplicating 200+ lines of HTML across 14 pages, we will 
 
 ## Verification Plan
 
-### Manual Verification
-1. Open `/cotizar/` and verify that the layout displays the header, footer, and the complete quote form centered.
-2. Verify that clicking "Forma de pago" and selecting "Crédito" dynamically displays "Entrada", "Plazo", and "Ingreso" fields, while choosing "Contado" hides them.
-3. Open a model-specific URL like `/cotizar/pulsar-n125/` and verify it immediately redirects to `/cotizar/?model=pulsar-n125` and the model dropdown pre-selects "PULSAR N125".
-4. Enter an invalid email and check for the red feedback border, and verify a valid email shows a green border. Check that Cédula behaves as a standard required text field without any custom validation labels.
-5. Fill the form, submit, and confirm that the success alert message appears locally.
+### Automated Verification via Chrome DevTools
+1. Serve the replica locally using `python3 -m http.server`.
+2. Use Chrome DevTools MCP to navigate to `http://localhost:8000/cotizar/` and verify the unified form elements are present.
+3. Use Chrome DevTools MCP to select "Crédito" in the payment method dropdown and verify the credit-fields are visible in the DOM.
+4. Navigate to `http://localhost:8000/cotizar/pulsar-n125/` and verify it automatically redirects to `http://localhost:8000/cotizar/?model=pulsar-n125` and the model select option for "PULSAR N125" is selected.
+5. Use scripts/actions to enter valid and invalid email addresses, verifying that valid email displays a green border and invalid displays a red border.
+6. Submit the form via Chrome DevTools and verify that the success message `.success-message` is revealed and the submit button is disabled.
