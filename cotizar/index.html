@@ -3,33 +3,192 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Elige una moto Bajaj y solicita una cotización visual.">
+  <meta name="description" content="Completa el formulario para cotizar tu moto Bajaj y aplicar a financiamiento.">
   <title>Cotizar | Bajaj Ecuador</title>
   <link rel="stylesheet" href="../styles.css">
   <script defer src="../app.js"></script>
 </head>
-<body>
+<body class="body-gray">
   <site-header></site-header>
   <main>
-    <section class="listing-hero"><div class="container"><p>Cotiza tu Bajaj</p><h1>Elige tu Bajaj y solicita una cotización</h1></div></section>
-    <section class="section"><div class="container">
-      <p class="quote-intro">Completa los campos obligatorios para ver la confirmación de esta demostración.</p>
-      <div class="model-grid">
-        <a class="model-card" href="ct-100-es/"><img src="../Bajaj Ecuador_files/69307b01e5a1c8e8d430d1da_04.1 CT 100.webp" alt="Motocicleta Bajaj CT 100 ES"><div class="model-card__body"><h3>CT 100 ES</h3><p>Utilitarias</p><p>USD 1.679</p></div></a>
-        <a class="model-card" href="platina-100/"><img src="../Bajaj Ecuador_files/69307a6c9492948b5c7a6418_03.1. PLATINA 100.webp" alt="Motocicleta Bajaj Platina 100"><div class="model-card__body"><h3>PLATINA 100</h3><p>Utilitarias</p><p>USD 1.859</p></div></a>
-        <a class="model-card" href="ct-125-pro/"><img src="../Bajaj Ecuador_files/69307ea5a1847e392577450b_02. CT125.webp" alt="Motocicleta Bajaj CT 125 Pro"><div class="model-card__body"><h3>CT 125 PRO</h3><p>Utilitarias</p><p>USD 1.999</p></div></a>
-        <a class="model-card" href="discover-125-st/"><img src="../Bajaj Ecuador_files/69307b68c3d1e547e9bfc6c6_05. DISCOVER 125.webp" alt="Motocicleta Bajaj Discover 125 ST"><div class="model-card__body"><h3>DISCOVER 125 ST</h3><p>Utilitarias</p><p>USD 2.299</p></div></a>
-        <a class="model-card" href="pulsar-n125/"><img src="../Bajaj Ecuador_files/6a1a0f37b1281a9ad6bd332c_PULSAR N125.webp" alt="Motocicleta Bajaj Pulsar N125"><div class="model-card__body"><h3>PULSAR N125</h3><p>Deportivas</p><p>USD 2.549</p></div></a>
-        <a class="model-card" href="pulsar-ns-160/"><img src="../Bajaj Ecuador_files/6a46c3e023690c60e9623c71_HIGHLIGHTS_160UG copia (1).webp" alt="Motocicleta Bajaj Pulsar NS 160"><div class="model-card__body"><h3>PULSAR NS 160</h3><p>Deportivas</p><p>USD 3.699</p></div></a>
-        <a class="model-card" href="pulsar-180-fi/"><img src="../Bajaj Ecuador_files/69307c538bd2509fddd4cc29_07. PULSAR 180 FI.webp" alt="Motocicleta Bajaj Pulsar 180 FI"><div class="model-card__body"><h3>PULSAR 180 FI</h3><p>Deportivas</p><p>USD 2.699</p></div></a>
-        <a class="model-card" href="pulsar-ns-200/"><img src="../Bajaj Ecuador_files/6a1a0f4da5e9ac44f04e00f9_PUNTOS NS200.webp" alt="Motocicleta Bajaj Pulsar NS 200"><div class="model-card__body"><h3>PULSAR NS 200</h3><p>Deportivas</p><p>USD 4.999</p></div></a>
-        <a class="model-card" href="pulsar-ns-200-fi/"><img src="../Bajaj Ecuador_files/69307964073495e7db6679c5_10.1 PULSAR NS 200FI.webp" alt="Motocicleta Bajaj Pulsar NS 200 FI"><div class="model-card__body"><h3>PULSAR NS 200 FI</h3><p>Deportivas</p><p>USD 5.549</p></div></a>
-        <a class="model-card" href="pulsar-n250/"><img src="../Bajaj Ecuador_files/69307ca27df5c3f65db7100d_11. PULSAR N250.webp" alt="Motocicleta Bajaj Pulsar N250"><div class="model-card__body"><h3>PULSAR N250</h3><p>Deportivas</p><p>USD 5.199</p></div></a>
-        <a class="model-card" href="pulsar-ns400z/"><img src="../Bajaj Ecuador_files/6941de68a13f56fbcfc935c3_ns400z.webp" alt="Motocicleta Bajaj Pulsar NS400Z"><div class="model-card__body"><h3>PULSAR NS400Z</h3><p>Deportivas</p><p>USD 6.999</p></div></a>
-        <a class="model-card" href="dominar-250/"><img src="../Bajaj Ecuador_files/69307cca5b5a37a6b2d10b56_12.1. DOMINAR 250.webp" alt="Motocicleta Bajaj Dominar 250"><div class="model-card__body"><h3>DOMINAR 250</h3><p>Sport Touring</p><p>USD 5.289</p></div></a>
-        <a class="model-card" href="dominar-400/"><img src="../Bajaj Ecuador_files/69307d0fcdd677e3d38c3d8c_13.1 DOMINAR 400.webp" alt="Motocicleta Bajaj Dominar 400"><div class="model-card__body"><h3>DOMINAR 400</h3><p>Sport Touring</p><p>USD 7.169</p></div></a>
+    <section id="Cotizar" class="section last cotizar">
+      <div class="container cotizar">
+        <div class="pricing-hero---heading cotizar">
+          <div class="pricing-hero---header">
+            <div class="label-wrapper">
+              <div class="dot black"></div>
+              <p class="label">Tu Bajaj más cerca de ti</p>
+            </div>
+            <h1 class="heading-3">Cotizar</h1>
+          </div>
+          <div class="pricing-hero---paragraph">
+            <p class="black-60">Completa este formulario para empezar el proceso o aplicar a un crédito. Un asesor se contactará!</p>
+          </div>
+        </div>
+        <div class="details-b---wrapper extra cotizar">
+          <div class="contact---block-form invert">
+            <div class="contact---form">
+              <form id="wf-form-Formulario-Bajaj-Webflow" data-quote-form method="POST" novalidate>
+                <!-- Hidden inputs replicating the Bajaj platform API expectations -->
+                <input type="hidden" name="canal" value="7">
+                <input type="hidden" name="medio" value="5">
+                <input type="hidden" name="tipo_integracion" value="0">
+                <input type="hidden" name="direccion" value="0">
+                <input type="hidden" name="plataforma" value="web">
+                <input type="hidden" name="codciudad" value="">
+                <input type="hidden" name="cod_forma_pago" value="">
+                <input type="hidden" name="ciudadnombre" value="">
+                <input type="hidden" name="forma_pago_dato" value="">
+                <input type="hidden" name="tiempo_compra_nombre" value="">
+
+                <div class="form-block-wrapper">
+                  <div class="form-block">
+                    <label for="nombre" class="label">Nombre</label>
+                    <input class="text-field gris" name="nombre" type="text" id="nombre" required>
+                  </div>
+                  <div class="form-block">
+                    <label for="apellido" class="label">Apellido</label>
+                    <input class="text-field gris" name="apellido" type="text" id="apellido" required>
+                  </div>
+                </div>
+
+                <div class="form-block">
+                  <label for="cedula" class="label">Cédula</label>
+                  <input class="text-field gris" name="cedula" type="text" id="cedula" required>
+                </div>
+
+                <div class="form-block-wrapper">
+                  <div class="form-block">
+                    <label for="telefono" class="label">Teléfono</label>
+                    <input class="text-field gris" name="telefono" type="tel" id="telefono" required>
+                  </div>
+                  <div class="form-block">
+                    <label for="email" class="label">Email</label>
+                    <input class="text-field gris" name="email" type="email" id="email" required>
+                    <div id="mensaje-email" class="validation-message"></div>
+                  </div>
+                </div>
+
+                <div class="form-block-wrapper">
+                  <div class="form-block">
+                    <label for="ciudad" class="label">Selecciona tu ciudad</label>
+                    <div class="select-wrapper">
+                      <select id="ciudad" name="ciudad" required class="select-field">
+                        <option value="901">GUAYAQUIL</option>
+                        <option value="701">MACHALA</option>
+                        <option value="1701">QUITO</option>
+                        <option value="101" selected>CUENCA</option>
+                        <option value="910">MILAGRO</option>
+                        <option value="1301">PORTOVIEJO</option>
+                        <option value="1308">MANTA</option>
+                        <option value="2301">SANTO DOMINGO</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-block">
+                    <label for="codproducto" class="label">Modelo de interés</label>
+                    <div class="select-wrapper">
+                      <select id="codproducto" name="codproducto" required class="select-field">
+                        <option value="">Seleccione una...</option>
+                        <option value="2343">PULSAR N125</option>
+                        <option value="2330">PULSAR NS 160</option>
+                        <option value="2297">PULSAR 180 Fl</option>
+                        <option value="2293">PULSAR NS 200</option>
+                        <option value="2290">PULSAR NS 200 Fl</option>
+                        <option value="2298">PULSAR N250</option>
+                        <option value="2301">PULSAR NS400z</option>
+                        <option value="2300">CT 100 ES</option>
+                        <option value="2295">PLATINA 100</option>
+                        <option value="2291">CT 125 PRO</option>
+                        <option value="2292">DISCOVER 125 ST</option>
+                        <option value="2296">DOMINAR 250</option>
+                        <option value="2294">DOMINAR 400</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-block-wrapper">
+                  <div class="form-block">
+                    <label for="tiempo_compra" class="label">Tiempo de compra</label>
+                    <div class="select-wrapper">
+                      <select id="tiempo_compra" name="tiempo_compra" required class="select-field">
+                        <option value="">Seleccione una...</option>
+                        <option value="25">DE FORMA INMEDIATA</option>
+                        <option value="26">EN LOS PRÓXIMOS 15 DÍAS</option>
+                        <option value="27">EN 30 DÍAS</option>
+                        <option value="28">MÁS DE 30 DÍAS</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-block">
+                    <label for="forma_pago" class="label">Forma de pago</label>
+                    <div class="select-wrapper">
+                      <select id="forma_pago" name="forma_pago" required class="select-field">
+                        <option value="">Seleccione una...</option>
+                        <option value="9">Contado</option>
+                        <option value="10">Crédito</option>
+                        <option value="11">Tarjeta De Crédito</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Conditional credit fields wrapper -->
+                <div id="credit-fields" class="credit-fields" style="display: none;">
+                  <div class="form-block">
+                    <label for="entrada" class="label">Entrada</label>
+                    <input class="text-field" name="entrada" placeholder="$" type="number" id="entrada">
+                  </div>
+                  <div class="form-block">
+                    <label for="plazo" class="label">Plazo</label>
+                    <div class="select-wrapper">
+                      <select id="plazo" name="plazo" class="select-field">
+                        <option value="">Seleccione una...</option>
+                        <option value="20">12 meses</option>
+                        <option value="21">18 meses</option>
+                        <option value="22">24 meses</option>
+                        <option value="23">26 meses</option>
+                        <option value="24">28 meses</option>
+                        <option value="25">30 meses</option>
+                        <option value="26">36 meses</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-block">
+                    <label for="ingreso" class="label">Ingreso</label>
+                    <input class="text-field" name="ingreso" placeholder="$" type="number" id="ingreso">
+                  </div>
+                </div>
+
+                <label for="notas" class="label">Notas a tener en cuenta antes del contacto</label>
+                <textarea id="notas" name="notas" class="text-field area" rows="4"></textarea>
+
+                <div class="checkboxes-wrapper">
+                  <label class="form-checkbox-field">
+                    <input type="checkbox" name="terminos" id="terminos" required>
+                    <span class="checkbox-label">Al suscribirse, acepta nuestras <a href="../politicas/aviso-de-privacidad/" target="_blank">políticas de privacidad</a> y proporciona su consentimiento para recibir actualizaciones.</span>
+                  </label>
+                  <label class="form-checkbox-field">
+                    <input type="checkbox" name="newsletter" id="newsletter">
+                    <span class="checkbox-label">Suscripción al NewsLetter</span>
+                  </label>
+                </div>
+
+                <button type="submit" class="button button--blue submit-button" disabled>Enviar</button>
+              </form>
+              <div class="success-message" data-form-success role="status" hidden>
+                <strong>¡Gracias! Hemos recibido tu información.</strong><br><br>
+                Enviamos a tu correo proporcionado la cotización solicitada. Adicionalmente, un asesor se comunicará contigo pronto para brindarte detalles sobre precios, planes de financiamiento y disponibilidad del modelo de tu interés.
+              </div>
+              <div class="error-message" data-form-error role="status" hidden>
+                ¡Ups! Algo salió mal al procesar el formulario. Por favor, revisa los campos e inténtalo nuevamente.
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div></section>
+    </section>
   </main>
   <site-footer></site-footer>
 </body>
