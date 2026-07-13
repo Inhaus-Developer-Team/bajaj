@@ -108,6 +108,7 @@ button, input, select, textarea { font: inherit; }
 .quote-form .consent { grid-template-columns: auto 1fr; align-items: center; font-weight: 400; line-height: 1.4; }
 .quote-form .consent input { width: 1.25rem; min-height: 1.25rem; margin: 0; }
 .quote-form .button { min-height: 3rem; }
+.quote-form .button:disabled { opacity: .55; cursor: not-allowed; }
 .form-success { margin: 0; padding: 1rem; color: var(--white); background: var(--blue); font-weight: 700; line-height: 1.5; }
 .form-success[hidden] { display: none; }
 

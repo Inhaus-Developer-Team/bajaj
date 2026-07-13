@@ -83,11 +83,14 @@ function initFilters() {
 }
 
 function initQuoteForms() {
-  document.querySelectorAll('[data-quote-form]').forEach(form => form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    form.querySelector('[data-form-success]').hidden = false;
-  }));
+  document.querySelectorAll('[data-quote-form]').forEach(form => {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      form.querySelector('[data-form-success]').hidden = false;
+    });
+    form.querySelector('[type="submit"]').disabled = false;
+  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {

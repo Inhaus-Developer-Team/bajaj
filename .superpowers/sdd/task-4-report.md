@@ -20,3 +20,10 @@ Implemented.
 ## Checks
 
 Tests, browser checks, linters, and verification commands were **NOT RUN** per the user override.
+
+## Critical privacy fix
+
+- Disabled every quote submit button in static HTML so a missing or failed script cannot submit personal data through the browser's default GET behavior.
+- Updated `initQuoteForms()` to install its local-only submit interceptor before enabling each form's button.
+- Added a visible native-disabled state to the shared quote button styling.
+- Tests, browser checks, linters, and verification commands were **NOT RUN** per the user override.
