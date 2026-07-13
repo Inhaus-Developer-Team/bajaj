@@ -6,14 +6,14 @@ class SiteHeader extends HTMLElement {
   connectedCallback() {
     const root = rootFrom(this);
     const links = `<a href="${root}modelos/">Modelos</a><a href="${root}empresa/">Empresa</a><a href="${root}blog/">Blog</a><a href="${root}servicios/">Centro de Atención</a><a href="${root}cotizar/">Cotizar</a>`;
-    this.innerHTML = `<header class="site-header"><div class="container nav-row"><a class="brand" href="${root}" aria-label="Bajaj Ecuador, inicio"><img src="${root}logo.svg" alt="Bajaj"></a><nav class="desktop-nav" aria-label="Navegación principal"><button class="nav-link" type="button" data-menu-trigger aria-expanded="false">Modelos</button><a href="${root}empresa/">Empresa</a><a href="${root}blog/">Blog</a><a href="${root}servicios/">Centro de Atención</a></nav><a class="button button--dark quote-nav" href="${root}cotizar/">Cotizar</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span class="sr-only">Abrir menú</span></button></div><div class="mega-menu" data-menu hidden><div class="container mega-grid"><a href="${root}categorias/utilitarias/">Utilitarias</a><a href="${root}categorias/deportivas/">Deportivas</a><a href="${root}categorias/sport-touring/">Sport Touring</a><a href="${root}modelos/">Ver todos los modelos</a></div></div><nav class="mobile-panel" id="mobile-menu" aria-label="Menú móvil" hidden>${links}</nav></header>`;
+    this.innerHTML = `<header class="site-header"><div class="container nav-row"><a class="brand" href="${root}" aria-label="Bajaj Ecuador, inicio"><img src="${root}logo.svg" alt="Bajaj"></a><nav class="desktop-nav" aria-label="Navegación principal"><button class="nav-link" type="button" data-menu-trigger aria-expanded="false">Modelos</button><a href="${root}empresa/">Empresa</a><a href="${root}blog/">Blog</a><a href="${root}servicios/">Centro de Atención</a></nav><a class="button button--dark quote-nav" href="${root}cotizar/">Cotizar</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span class="sr-only">Abrir menú</span></button></div><div class="mega-menu" data-menu><div class="container mega-grid"><a href="${root}categorias/utilitarias/">Utilitarias</a><a href="${root}categorias/deportivas/">Deportivas</a><a href="${root}categorias/sport-touring/">Sport Touring</a><a href="${root}modelos/">Ver todos los modelos</a></div></div><nav class="mobile-panel" id="mobile-menu" aria-label="Menú móvil" hidden>${links}</nav></header>`;
   }
 }
 
 class SiteFooter extends HTMLElement {
   connectedCallback() {
     const root = rootFrom(this);
-    this.innerHTML = `<footer class="site-footer"><div class="container footer-grid"><div><img class="footer-logo" src="${root}logo.svg" alt="Bajaj"><p>Matriz</p><a href="https://maps.app.goo.gl/JDiTv5HECyGkKvPy5">Los Cipreces 4-15 y Ordoñez Lasso<br>Cuenca, EC.</a></div><div><p>Sitio</p><a href="${root}modelos/">Modelos</a><a href="${root}servicios/">Servicios</a><a href="${root}empresa/">Empresa</a><a href="${root}blog/">Blog</a><a href="${root}cotizar/">Cotizar</a></div><div><p>Modelos</p><a href="${root}categorias/deportivas/">Deportivas</a><a href="${root}categorias/utilitarias/">Utilitarias</a><a href="${root}categorias/sport-touring/">Sport Touring</a></div><div><p>Correo</p><a href="mailto:info@inmot.com.ec">info@inmot.com.ec</a><p>Legal</p><a href="${root}politicas/aviso-de-privacidad/">Aviso de privacidad</a><a href="${root}politicas/terminos-y-condiciones/">Términos y condiciones</a></div></div><div class="container footer-bottom">Copyright 2026 © BAJAJ Ecuador.</div></footer><a class="whatsapp" href="https://api.whatsapp.com/send/?phone=593991128607" target="_blank" rel="noreferrer">Escríbenos</a>`;
+    this.innerHTML = `<footer class="site-footer"><div class="container footer-grid"><div><img class="footer-logo" src="${root}logo.svg" alt="Bajaj"><p>Matriz</p><a href="https://maps.app.goo.gl/JDiTv5HECyGkKvPy5">Los Cipreces 4-15 y Ordoñez Lasso<br>Cuenca, EC.</a><p>Social</p><a href="https://www.instagram.com/bajajec/">Instagram</a><a href="https://www.facebook.com/Bajaj.ec/?locale=es_LA">Facebook</a><a href="https://www.linkedin.com/company/indianmotosec/?viewAsMember=true">LinkedIn</a><a href="https://www.tiktok.com/@bajajecuador">TikTok</a><a href="https://www.youtube.com/@bajaj_ecuador">YouTube</a></div><div><p>Sitio</p><a href="${root}modelos/">Modelos</a><a href="${root}servicios/">Servicios</a><a href="${root}empresa/">Empresa</a><a href="${root}blog/">Blog</a><a href="${root}cotizar/">Cotizar</a></div><div><p>Modelos</p><a href="${root}categorias/deportivas/">Deportivas</a><a href="${root}categorias/utilitarias/">Utilitarias</a><a href="${root}categorias/sport-touring/">Sport Touring</a></div><div><p>Correo</p><a href="mailto:info@inmot.com.ec">info@inmot.com.ec</a><p>Legal</p><a href="${root}politicas/aviso-de-privacidad/">Aviso de privacidad</a><a href="${root}politicas/terminos-y-condiciones/">Términos y condiciones</a><a href="${root}politicas/atencion-a-derechos/">Atención a derechos</a><a href="${root}politicas/politica-de-proteccion-de-datos-personales/">Política de protección de datos personales</a></div></div><div class="container footer-bottom">Copyright 2026 © BAJAJ Ecuador.</div></footer><a class="whatsapp" href="https://api.whatsapp.com/send/?phone=593991128607" target="_blank" rel="noreferrer">Escríbenos</a>`;
   }
 }
 
@@ -22,13 +22,18 @@ customElements.define('site-footer', SiteFooter);
 
 function setOpen(trigger, panel, open) {
   trigger.setAttribute('aria-expanded', String(open));
-  panel.hidden = !open;
+  if (trigger.matches('[data-menu-trigger]')) {
+    panel.classList.toggle('is-open', open);
+    if (open) requestAnimationFrame(() => panel.querySelector('a')?.focus());
+  } else {
+    panel.hidden = !open;
+  }
 }
 
 function initNavigation() {
   document.querySelectorAll('[data-menu-trigger]').forEach(trigger => {
     const panel = trigger.closest('.site-header').querySelector('[data-menu]');
-    trigger.addEventListener('click', () => setOpen(trigger, panel, panel.hidden));
+    trigger.addEventListener('click', () => setOpen(trigger, panel, trigger.getAttribute('aria-expanded') !== 'true'));
   });
   document.querySelectorAll('.menu-toggle').forEach(trigger => {
     const panel = document.getElementById(trigger.getAttribute('aria-controls'));
@@ -76,8 +81,14 @@ function initScrollers() {
 }
 
 function initFilters() {
-  document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+  const buttons = document.querySelectorAll('[data-filter]');
+  buttons.forEach(button => button.addEventListener('click', () => {
     const value = button.dataset.filter;
+    buttons.forEach(option => {
+      const active = option === button;
+      option.classList.toggle('button--blue', active);
+      option.setAttribute('aria-pressed', String(active));
+    });
     document.querySelectorAll('[data-category]').forEach(card => { card.hidden = value !== 'todas' && card.dataset.category !== value; });
   }));
 }
