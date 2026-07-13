@@ -206,6 +206,31 @@ button, input, select, textarea { font: inherit; }
 .related-article a { max-width: 20ch; display: inline-block; font-size: clamp(2.25rem, 5vw, 5rem); font-style: italic; font-weight: 800; line-height: .95; text-decoration: none; text-transform: uppercase; }
 .related-article a:hover { text-decoration: underline; text-underline-offset: .3rem; }
 
+/* Legal pages */
+.legal-page { padding-block: clamp(4rem, 9vw, 8rem); }
+.legal-page__header, .legal-nav, .legal-copy { width: min(100% - 2rem, 52rem); margin-inline: auto; }
+.legal-page__header { margin-bottom: 2.5rem; }
+.legal-page__header > p:first-child { margin: 0 0 .75rem; color: var(--blue); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.legal-page__header h1 { margin: 0 0 1rem; font-size: clamp(3rem, 7vw, 6.5rem); font-style: italic; line-height: .9; letter-spacing: -.05em; text-transform: uppercase; }
+.legal-page__meta { color: var(--muted); }
+.legal-page__intro { font-size: 1.15rem; line-height: 1.65; }
+.legal-nav { margin-bottom: 3rem; padding: 1.5rem; background: var(--paper); border-left: .35rem solid var(--blue); }
+.legal-nav h2 { margin: 0 0 1rem; font-size: 1.1rem; text-transform: uppercase; }
+.legal-nav ol { margin: 0; padding-left: 1.25rem; }
+.legal-nav li + li { margin-top: .45rem; }
+.legal-nav a { text-underline-offset: .2rem; }
+.legal-copy { line-height: 1.75; }
+.legal-copy section + section { margin-top: 3rem; }
+.legal-copy h2 { margin: 0 0 1rem; font-size: clamp(1.75rem, 4vw, 2.6rem); font-style: italic; line-height: 1; text-transform: uppercase; scroll-margin-top: 2rem; }
+.legal-copy h3 { margin: 2rem 0 1rem; font-size: 1.3rem; line-height: 1.25; scroll-margin-top: 2rem; }
+.legal-copy p { margin: 0 0 1.25rem; }
+.legal-copy ul, .legal-copy ol { margin: 0 0 1.5rem; padding-left: 1.5rem; }
+.legal-copy li + li { margin-top: .5rem; }
+.legal-copy blockquote { margin: 1rem 0; padding: 1rem 1.25rem; background: var(--paper); border-left: .25rem solid var(--blue); }
+.legal-copy a { overflow-wrap: anywhere; }
+.legal-definition-figure { margin: 1.5rem 0; }
+.legal-definition-figure img { border: 1px solid var(--line); }
+
 /* FAQ */
 .faq details { border-top: 1px solid var(--line); }
 .faq details:last-child { border-bottom: 1px solid var(--line); }
