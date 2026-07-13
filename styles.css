@@ -82,6 +82,13 @@ button, input, select, textarea { font: inherit; }
 .model-card__body p { margin: .25rem 0; color: var(--muted); }
 .featured [data-scroll-prev], .featured [data-scroll-next] { margin-top: 1.5rem; padding: .75rem 1rem; color: var(--white); background: var(--ink); border: 0; cursor: pointer; }
 
+/* Model listings */
+.listing-hero { padding-block: clamp(4rem, 9vw, 8rem); color: var(--white); background: var(--blue-dark); }
+.listing-hero p { margin: 0 0 .75rem; font-weight: 700; text-transform: uppercase; }
+.listing-hero h1 { max-width: 14ch; margin: 0; font-size: clamp(3rem, 7vw, 7rem); font-style: italic; line-height: .9; letter-spacing: -.05em; text-transform: uppercase; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 2rem; }
+.model-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+
 /* Support */
 .support-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(20rem, .9fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .support-grid img { min-height: 32rem; object-fit: cover; }
@@ -111,11 +118,16 @@ button, input, select, textarea { font: inherit; }
 .whatsapp { position: fixed; right: 1rem; bottom: 1rem; z-index: 30; padding: .8rem 1rem; color: var(--white); background: #168b50; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .25); }
 .whatsapp:hover { background: #0d6c3c; }
 
+@media (max-width: 75rem) {
+  .model-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (max-width: 62rem) {
   .desktop-nav, .quote-nav { display: none; }
   .menu-toggle { display: block; }
   .mega-menu { display: none; }
   [data-scroller] { grid-auto-columns: minmax(17rem, 55%); }
+  .model-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -126,6 +138,10 @@ button, input, select, textarea { font: inherit; }
   [data-scroller] { grid-auto-columns: 86%; }
   .hero .button { width: 100%; }
   .hero .button + .button { margin: .5rem 0 0; }
+}
+
+@media (max-width: 40rem) {
+  .model-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
