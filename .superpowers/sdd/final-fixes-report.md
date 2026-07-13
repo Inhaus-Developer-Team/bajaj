@@ -25,3 +25,9 @@ NOT RUN per user instruction. No tests, checkers, browser verification, linters,
 10. Replaced the mobile menu's raw `hidden` toggle with the shared `is-open` state, adding opacity/position transitions plus closed-state visibility and pointer guards; Escape still closes the panel and restores trigger focus.
 
 Tests remain NOT RUN per user instruction. Source review only.
+
+## Final accessibility edge
+
+11. Initialized both navigation panels as `inert` and synchronized `panel.inert` in the shared `setOpen()` path, removing closed and closing links from keyboard and accessibility navigation immediately without cutting off the fade-out.
+
+Tests remain NOT RUN per user instruction. No verification commands were executed.
