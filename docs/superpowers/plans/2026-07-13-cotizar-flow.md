@@ -227,15 +227,14 @@
 </html>
 ```
 
-- [ ] **Step 2: Run a local server and verify HTML structure via Chrome DevTools**
-  Run local server in background:
-  `python3 -m http.server 8000 &`
+- [ ] **Step 2: Verify HTML structure via Chrome DevTools**
+  Use the already running local server at port 8000.
   Navigate using `chrome-devtools-mcp`:
   Tool: `navigate_page`
   Arguments: `{ "url": "http://localhost:8000/cotizar/" }`
   Tool: `take_snapshot`
   Verify that the form, all inputs, and select options are present.
-  Close background server task if needed.
+
 
 - [ ] **Step 3: Commit**
   `git add cotizar/index.html`
@@ -501,8 +500,8 @@ body.body-gray {
 }
 ```
 
-- [ ] **Step 2: Start local server and take screenshot to verify design visual appeal**
-  Run: `python3 -m http.server 8000 &`
+- [ ] **Step 2: Verify design visual appeal via screenshot**
+  Use the already running local server at port 8000.
   Navigate and screenshot:
   Tool: `navigate_page` -> `http://localhost:8000/cotizar/`
   Tool: `take_screenshot` -> save to `/Users/inhaus/.gemini/antigravity/brain/dffe305a-f0ee-4d49-87e4-c590a1531ec2/unified_form_styled.png`
@@ -683,7 +682,7 @@ function initQuoteForms() {
 ```
 
 - [ ] **Step 2: Verify pre-selection and conditional fields toggle via Chrome DevTools**
-  Run: `python3 -m http.server 8000 &`
+  Use the already running local server at port 8000.
   
   **Test preselection:**
   Tool: `navigate_page` -> `http://localhost:8000/cotizar/?model=pulsar-n125`
@@ -821,7 +820,7 @@ for slug in slugs:
 ```
 
 - [ ] **Step 2: Verify redirects automatically**
-  Run: `python3 -m http.server 8000 &`
+  Use the already running local server at port 8000.
   
   **Test model folders landing page redirect:**
   Tool: `navigate_page` -> `http://localhost:8000/cotizar/platina-100/`
