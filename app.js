@@ -271,16 +271,29 @@ function initQuoteForms() {
       }
 
       if (formIsValid) {
-        // Hide form inputs wrapper or hide form itself
-        form.style.display = 'none';
-        
-        // Show success state
-        const successMsg = form.parentElement.querySelector('[data-form-success]');
+        const successMsg = form.querySelector('[data-form-success]') || form.parentElement.querySelector('[data-form-success]');
         if (successMsg) {
           successMsg.hidden = false;
         }
+
+        // ponytail: Hiding direct children of the form to keep the success message visible when it is nested.
+        if (successMsg && form.contains(successMsg)) {
+          Array.from(form.children).forEach(child => {
+            if (child !== successMsg) {
+              child.style.display = 'none';
+            }
+          });
+        } else {
+          form.style.display = 'none';
+        }
       }
     });
+
+    // Enable submit button on initialization
+    const submitBtn = form.querySelector('[type="submit"]');
+    if (submitBtn) {
+      submitBtn.disabled = false;
+    }
   });
 }
 

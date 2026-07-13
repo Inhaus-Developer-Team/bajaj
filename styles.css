@@ -608,12 +608,12 @@ body.body-gray {
 }
 
 /* Validation Visuals */
-.contact---form .text-field.is-valid {
+.text-field.is-valid {
   border-color: #28a745 !important;
   background-color: #f4faf6 !important;
 }
 
-.contact---form .text-field.is-invalid {
+.text-field.is-invalid {
   border-color: #dc3545 !important;
   background-color: #fdf5f6 !important;
 }

@@ -40,7 +40,7 @@ To remain DRY and avoid duplicating 200+ lines of HTML across 14 pages, we will 
 ## Verification Plan
 
 ### Automated Verification via Chrome DevTools
-1. Serve the replica locally using `python3 -m http.server`.
+1. Use the already running local server on `http://localhost:8000/`.
 2. Use Chrome DevTools MCP to navigate to `http://localhost:8000/cotizar/` and verify the unified form elements are present.
 3. Use Chrome DevTools MCP to select "Crédito" in the payment method dropdown and verify the credit-fields are visible in the DOM.
 4. Navigate to `http://localhost:8000/cotizar/pulsar-n125/` and verify it automatically redirects to `http://localhost:8000/cotizar/?model=pulsar-n125` and the model select option for "PULSAR N125" is selected.
