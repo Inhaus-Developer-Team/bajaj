@@ -38,7 +38,10 @@ function initNavigation() {
     if (event.key !== 'Escape') return;
     document.querySelectorAll('[aria-expanded="true"]').forEach(trigger => {
       const panel = trigger.matches('[data-menu-trigger]') ? trigger.closest('.site-header').querySelector('[data-menu]') : document.getElementById(trigger.getAttribute('aria-controls'));
-      if (panel) setOpen(trigger, panel, false);
+      if (panel) {
+        setOpen(trigger, panel, false);
+        trigger.focus();
+      }
     });
   });
   document.addEventListener('click', event => {
@@ -67,7 +70,8 @@ function initScrollers() {
   document.querySelectorAll('[data-scroll-prev], [data-scroll-next]').forEach(button => button.addEventListener('click', () => {
     const scroller = document.getElementById(button.dataset.scrollPrev || button.dataset.scrollNext);
     const direction = button.hasAttribute('data-scroll-prev') ? -1 : 1;
-    scroller.scrollBy({ left: direction * scroller.clientWidth * .8, behavior: 'smooth' });
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    scroller.scrollBy({ left: direction * scroller.clientWidth * .8, behavior });
   }));
 }
 
