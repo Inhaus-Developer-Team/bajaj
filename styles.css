@@ -226,7 +226,8 @@ button, input, select, textarea { font: inherit; }
 .legal-copy p { margin: 0 0 1.25rem; }
 .legal-copy ul, .legal-copy ol { margin: 0 0 1.5rem; padding-left: 1.5rem; }
 .legal-copy li + li { margin-top: .5rem; }
-.legal-copy blockquote { margin: 1rem 0; padding: 1rem 1.25rem; background: var(--paper); border-left: .25rem solid var(--blue); }
+.legal-copy dt { margin-top: 1.5rem; font-weight: 800; }
+.legal-copy dd { margin: .35rem 0 0; }
 .legal-copy a { overflow-wrap: anywhere; }
 .legal-definition-figure { margin: 1.5rem 0; }
 .legal-definition-figure img { border: 1px solid var(--line); }
