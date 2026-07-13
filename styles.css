@@ -148,9 +148,9 @@ button, input, select, textarea { font: inherit; }
 /* Company and services */
 .editorial-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(24rem, 1fr); min-height: min(46rem, calc(100vh - 5rem)); color: var(--white); background: var(--blue-dark); }
 .editorial-hero__copy { align-self: center; padding: clamp(3rem, 7vw, 7rem) max(1rem, calc((100vw - var(--container)) / 2)); padding-right: clamp(2rem, 6vw, 6rem); }
-.editorial-hero__copy > p { margin: 0 0 1rem; font-weight: 700; text-transform: uppercase; }
+.editorial-hero__copy > p:first-child { margin: 0 0 1rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .editorial-hero h1 { max-width: 10ch; margin: 0 0 2rem; font-size: clamp(3.5rem, 8vw, 8rem); font-style: italic; line-height: .86; letter-spacing: -.055em; text-transform: uppercase; }
-.editorial-hero__copy p:last-of-type { max-width: 48ch; line-height: 1.6; }
+.editorial-hero__copy > p:last-of-type { max-width: 48ch; font-weight: 400; line-height: 1.6; letter-spacing: normal; text-transform: none; }
 .editorial-hero__media { min-height: 28rem; overflow: hidden; }
 .editorial-hero__media img { height: 100%; object-fit: cover; }
 .story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
