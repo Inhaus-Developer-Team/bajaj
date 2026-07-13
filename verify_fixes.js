@@ -217,4 +217,39 @@ console.log("Running self-checks...");
   assert.strictEqual(form.style.display, 'none', "Form should be hidden when successMsg is a sibling");
 }
 
+// Check 3: Preselect Model from Query Parameter
+{
+  global.window.location.search = '?model=platina-100';
+  const form = new MockElement('form', { 'data-quote-form': '', 'novalidate': '' });
+  const selectProduct = new MockElement('select', { 'name': 'codproducto' });
+  const option = new MockElement('option', { 'value': '2295' });
+  selectProduct.appendChild(option);
+  form.appendChild(selectProduct);
+  
+  const formParent = new MockElement('div');
+  formParent.appendChild(form);
+  root.children = [formParent];
+
+  // Initialize
+  context.initQuoteForms();
+
+  // Test: Model select value is populated from query parameter
+  assert.strictEqual(selectProduct.value, '2295', "Model select value should be '2295' for model=platina-100");
+}
+
+// Check 4: Redirection HTML files verify
+{
+  const slugs = "ct-100-es ct-125-pro discover-125-st dominar-250 dominar-400 platina-100 pulsar-180-fi pulsar-n125 pulsar-n250 pulsar-ns-160 pulsar-ns-200 pulsar-ns-200-fi pulsar-ns400z".split(" ");
+  for (const slug of slugs) {
+    const htmlPath = path.join(__dirname, 'cotizar', slug, 'index.html');
+    assert.strictEqual(fs.existsSync(htmlPath), true, `Redirection HTML file for ${slug} should exist`);
+    const content = fs.readFileSync(htmlPath, 'utf8');
+    assert.ok(content.includes(`meta http-equiv="refresh" content="0; url=../?model=${slug}"`), `${slug} HTML should contain meta refresh redirect`);
+    assert.ok(content.includes(`window.location.replace("../?model=${slug}")`), `${slug} HTML should contain JS window.location.replace`);
+    assert.ok(content.includes(`href="../?model=${slug}"`), `${slug} HTML should contain fallback link`);
+  }
+}
+
 console.log("All assertions passed successfully!");
+
+
