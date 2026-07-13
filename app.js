@@ -1,0 +1,95 @@
+document.documentElement.classList.add('js');
+
+const rootFrom = element => element.ownerDocument.documentElement.dataset.root || './';
+
+class SiteHeader extends HTMLElement {
+  connectedCallback() {
+    const root = rootFrom(this);
+    const links = `<a href="${root}modelos/">Modelos</a><a href="${root}empresa/">Empresa</a><a href="${root}blog/">Blog</a><a href="${root}servicios/">Centro de Atención</a><a href="${root}cotizar/">Cotizar</a>`;
+    this.innerHTML = `<header class="site-header"><div class="container nav-row"><a class="brand" href="${root}" aria-label="Bajaj Ecuador, inicio"><img src="${root}logo.svg" alt="Bajaj"></a><nav class="desktop-nav" aria-label="Navegación principal"><button class="nav-link" type="button" data-menu-trigger aria-expanded="false">Modelos</button><a href="${root}empresa/">Empresa</a><a href="${root}blog/">Blog</a><a href="${root}servicios/">Centro de Atención</a></nav><a class="button button--dark quote-nav" href="${root}cotizar/">Cotizar</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span class="sr-only">Abrir menú</span></button></div><div class="mega-menu" data-menu hidden><div class="container mega-grid"><a href="${root}categorias/utilitarias/">Utilitarias</a><a href="${root}categorias/deportivas/">Deportivas</a><a href="${root}categorias/sport-touring/">Sport Touring</a><a href="${root}modelos/">Ver todos los modelos</a></div></div><nav class="mobile-panel" id="mobile-menu" aria-label="Menú móvil" hidden>${links}</nav></header>`;
+  }
+}
+
+class SiteFooter extends HTMLElement {
+  connectedCallback() {
+    const root = rootFrom(this);
+    this.innerHTML = `<footer class="site-footer"><div class="container footer-grid"><div><img class="footer-logo" src="${root}logo.svg" alt="Bajaj"><p>Matriz</p><a href="https://maps.app.goo.gl/JDiTv5HECyGkKvPy5">Los Cipreces 4-15 y Ordoñez Lasso<br>Cuenca, EC.</a></div><div><p>Sitio</p><a href="${root}modelos/">Modelos</a><a href="${root}servicios/">Servicios</a><a href="${root}empresa/">Empresa</a><a href="${root}blog/">Blog</a><a href="${root}cotizar/">Cotizar</a></div><div><p>Modelos</p><a href="${root}categorias/deportivas/">Deportivas</a><a href="${root}categorias/utilitarias/">Utilitarias</a><a href="${root}categorias/sport-touring/">Sport Touring</a></div><div><p>Correo</p><a href="mailto:info@inmot.com.ec">info@inmot.com.ec</a><p>Legal</p><a href="${root}politicas/aviso-de-privacidad/">Aviso de privacidad</a><a href="${root}politicas/terminos-y-condiciones/">Términos y condiciones</a></div></div><div class="container footer-bottom">Copyright 2026 © BAJAJ Ecuador.</div></footer><a class="whatsapp" href="https://api.whatsapp.com/send/?phone=593991128607" target="_blank" rel="noreferrer">Escríbenos</a>`;
+  }
+}
+
+customElements.define('site-header', SiteHeader);
+customElements.define('site-footer', SiteFooter);
+
+function setOpen(trigger, panel, open) {
+  trigger.setAttribute('aria-expanded', String(open));
+  panel.hidden = !open;
+}
+
+function initNavigation() {
+  document.querySelectorAll('[data-menu-trigger]').forEach(trigger => {
+    const panel = trigger.closest('.site-header').querySelector('[data-menu]');
+    trigger.addEventListener('click', () => setOpen(trigger, panel, panel.hidden));
+  });
+  document.querySelectorAll('.menu-toggle').forEach(trigger => {
+    const panel = document.getElementById(trigger.getAttribute('aria-controls'));
+    trigger.addEventListener('click', () => setOpen(trigger, panel, panel.hidden));
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('[aria-expanded="true"]').forEach(trigger => {
+      const panel = trigger.matches('[data-menu-trigger]') ? trigger.closest('.site-header').querySelector('[data-menu]') : document.getElementById(trigger.getAttribute('aria-controls'));
+      if (panel) setOpen(trigger, panel, false);
+    });
+  });
+  document.addEventListener('click', event => {
+    document.querySelectorAll('.site-header').forEach(header => {
+      if (header.contains(event.target)) return;
+      header.querySelectorAll('[aria-expanded="true"]').forEach(trigger => {
+        const panel = trigger.matches('[data-menu-trigger]') ? header.querySelector('[data-menu]') : document.getElementById(trigger.getAttribute('aria-controls'));
+        if (panel) setOpen(trigger, panel, false);
+      });
+    });
+  });
+}
+
+function initReveal() {
+  const items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) return items.forEach(item => item.classList.add('is-visible'));
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('is-visible');
+    observer.unobserve(entry.target);
+  }), { threshold: .15 });
+  items.forEach(item => observer.observe(item));
+}
+
+function initScrollers() {
+  document.querySelectorAll('[data-scroll-prev], [data-scroll-next]').forEach(button => button.addEventListener('click', () => {
+    const scroller = document.getElementById(button.dataset.scrollPrev || button.dataset.scrollNext);
+    const direction = button.hasAttribute('data-scroll-prev') ? -1 : 1;
+    scroller.scrollBy({ left: direction * scroller.clientWidth * .8, behavior: 'smooth' });
+  }));
+}
+
+function initFilters() {
+  document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+    const value = button.dataset.filter;
+    document.querySelectorAll('[data-category]').forEach(card => { card.hidden = value !== 'todas' && card.dataset.category !== value; });
+  }));
+}
+
+function initQuoteForms() {
+  document.querySelectorAll('[data-quote-form]').forEach(form => form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    form.querySelector('[data-form-success]').hidden = false;
+  }));
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initNavigation();
+  initReveal();
+  initScrollers();
+  initFilters();
+  initQuoteForms();
+});
