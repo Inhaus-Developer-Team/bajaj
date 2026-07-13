@@ -172,6 +172,40 @@ button, input, select, textarea { font: inherit; }
 .location-card address { font-style: normal; line-height: 1.6; }
 .location-card .story-actions { justify-content: flex-end; }
 
+/* Blog and articles */
+.blog-intro { max-width: 52rem; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.1rem; line-height: 1.65; }
+.blog-tabs { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 2.5rem; }
+.article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.article-card { min-width: 0; background: var(--paper); border: 1px solid var(--line); overflow: hidden; }
+.article-card > a { height: 100%; display: grid; grid-template-rows: auto 1fr; text-decoration: none; }
+.article-card img { aspect-ratio: 16 / 10; object-fit: cover; transition: transform .45s ease; }
+.article-card:hover img { transform: scale(1.025); }
+.article-card:hover { border-color: var(--blue); }
+.article-card__body { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.25rem, 3vw, 2rem); }
+.article-card__category, .article-hero__category { margin: 0 0 .75rem; color: var(--blue); font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.article-card h2 { margin: 0 0 1rem; font-size: clamp(1.5rem, 2.5vw, 2.35rem); font-style: italic; line-height: 1; text-transform: uppercase; }
+.article-card__body > p:not(.article-card__category) { margin: 0 0 1.5rem; color: var(--muted); line-height: 1.6; }
+.article-card__more { margin-top: auto; color: var(--blue); font-weight: 800; }
+.article-empty { padding: clamp(2rem, 6vw, 5rem); background: var(--paper); border-left: .4rem solid var(--blue); }
+.article-empty h2 { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 4.5rem); font-style: italic; line-height: .95; text-transform: uppercase; }
+.article-empty p { max-width: 48ch; margin: 0 0 1.5rem; color: var(--muted); line-height: 1.65; }
+.article-hero { padding-top: clamp(4rem, 9vw, 8rem); background: var(--paper); }
+.article-hero__copy { width: min(100% - 2rem, 68rem); margin-inline: auto; padding-bottom: clamp(2.5rem, 6vw, 5rem); }
+.article-hero__category { display: inline-block; }
+.article-hero h1 { max-width: 15ch; margin: 0 0 1.5rem; font-size: clamp(3rem, 7vw, 7rem); font-style: italic; line-height: .9; letter-spacing: -.05em; text-transform: uppercase; }
+.article-hero__intro { max-width: 55ch; margin: 0; color: var(--muted); font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.55; }
+.article-hero__media { width: 100%; max-height: 46rem; overflow: hidden; }
+.article-hero__media img { width: 100%; min-height: 24rem; max-height: 46rem; object-fit: cover; }
+.article-body { width: min(100% - 2rem, 48rem); margin-inline: auto; padding-block: clamp(3.5rem, 8vw, 7rem); font-size: 1.05rem; line-height: 1.7; }
+.article-body > :first-child { margin-top: 0; }
+.article-body h2 { margin: 3rem 0 1rem; font-size: clamp(2rem, 4vw, 3.25rem); font-style: italic; line-height: .95; text-transform: uppercase; }
+.article-body p { margin: 0 0 1.4rem; }
+.article-body blockquote { margin: 2.5rem 0; padding: 1.5rem 0 1.5rem 1.5rem; border-left: .35rem solid var(--blue); font-size: 1.25rem; font-weight: 700; line-height: 1.5; }
+.related-article { padding-block: clamp(3rem, 7vw, 6rem); color: var(--white); background: var(--blue); }
+.related-article p { margin: 0 0 .75rem; font-weight: 700; text-transform: uppercase; }
+.related-article a { max-width: 20ch; display: inline-block; font-size: clamp(2.25rem, 5vw, 5rem); font-style: italic; font-weight: 800; line-height: .95; text-decoration: none; text-transform: uppercase; }
+.related-article a:hover { text-decoration: underline; text-underline-offset: .3rem; }
+
 /* FAQ */
 .faq details { border-top: 1px solid var(--line); }
 .faq details:last-child { border-bottom: 1px solid var(--line); }
@@ -209,6 +243,7 @@ button, input, select, textarea { font: inherit; }
   .editorial-hero { grid-template-columns: 1fr; }
   .editorial-hero__media { min-height: 24rem; }
   .service-grid { grid-template-columns: 1fr; }
+  .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -230,7 +265,7 @@ button, input, select, textarea { font: inherit; }
 }
 
 @media (max-width: 40rem) {
-  .model-grid { grid-template-columns: 1fr; }
+  .model-grid, .article-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
