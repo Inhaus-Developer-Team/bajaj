@@ -18,3 +18,10 @@ NOT RUN per user instruction. No tests, checkers, browser verification, linters,
 ## Concerns
 
 - Interactive menu timing and motion were not browser-verified by explicit instruction.
+
+## Follow-up final review fixes
+
+9. Added explicit initial `aria-pressed` state to the `categorias/todas/` filter controls, matching the main model catalog.
+10. Replaced the mobile menu's raw `hidden` toggle with the shared `is-open` state, adding opacity/position transitions plus closed-state visibility and pointer guards; Escape still closes the panel and restores trigger focus.
+
+Tests remain NOT RUN per user instruction. Source review only.

@@ -6,7 +6,7 @@ class SiteHeader extends HTMLElement {
   connectedCallback() {
     const root = rootFrom(this);
     const links = `<a href="${root}modelos/">Modelos</a><a href="${root}empresa/">Empresa</a><a href="${root}blog/">Blog</a><a href="${root}servicios/">Centro de Atención</a><a href="${root}cotizar/">Cotizar</a>`;
-    this.innerHTML = `<header class="site-header"><div class="container nav-row"><a class="brand" href="${root}" aria-label="Bajaj Ecuador, inicio"><img src="${root}logo.svg" alt="Bajaj"></a><nav class="desktop-nav" aria-label="Navegación principal"><button class="nav-link" type="button" data-menu-trigger aria-expanded="false">Modelos</button><a href="${root}empresa/">Empresa</a><a href="${root}blog/">Blog</a><a href="${root}servicios/">Centro de Atención</a></nav><a class="button button--dark quote-nav" href="${root}cotizar/">Cotizar</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span class="sr-only">Abrir menú</span></button></div><div class="mega-menu" data-menu><div class="container mega-grid"><a href="${root}categorias/utilitarias/">Utilitarias</a><a href="${root}categorias/deportivas/">Deportivas</a><a href="${root}categorias/sport-touring/">Sport Touring</a><a href="${root}modelos/">Ver todos los modelos</a></div></div><nav class="mobile-panel" id="mobile-menu" aria-label="Menú móvil" hidden>${links}</nav></header>`;
+    this.innerHTML = `<header class="site-header"><div class="container nav-row"><a class="brand" href="${root}" aria-label="Bajaj Ecuador, inicio"><img src="${root}logo.svg" alt="Bajaj"></a><nav class="desktop-nav" aria-label="Navegación principal"><button class="nav-link" type="button" data-menu-trigger aria-expanded="false">Modelos</button><a href="${root}empresa/">Empresa</a><a href="${root}blog/">Blog</a><a href="${root}servicios/">Centro de Atención</a></nav><a class="button button--dark quote-nav" href="${root}cotizar/">Cotizar</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span class="sr-only">Abrir menú</span></button></div><div class="mega-menu" data-menu><div class="container mega-grid"><a href="${root}categorias/utilitarias/">Utilitarias</a><a href="${root}categorias/deportivas/">Deportivas</a><a href="${root}categorias/sport-touring/">Sport Touring</a><a href="${root}modelos/">Ver todos los modelos</a></div></div><nav class="mobile-panel" id="mobile-menu" aria-label="Menú móvil">${links}</nav></header>`;
   }
 }
 
@@ -22,12 +22,8 @@ customElements.define('site-footer', SiteFooter);
 
 function setOpen(trigger, panel, open) {
   trigger.setAttribute('aria-expanded', String(open));
-  if (trigger.matches('[data-menu-trigger]')) {
-    panel.classList.toggle('is-open', open);
-    if (open) requestAnimationFrame(() => panel.querySelector('a')?.focus());
-  } else {
-    panel.hidden = !open;
-  }
+  panel.classList.toggle('is-open', open);
+  if (open && trigger.matches('[data-menu-trigger]')) requestAnimationFrame(() => panel.querySelector('a')?.focus());
 }
 
 function initNavigation() {
@@ -37,7 +33,7 @@ function initNavigation() {
   });
   document.querySelectorAll('.menu-toggle').forEach(trigger => {
     const panel = document.getElementById(trigger.getAttribute('aria-controls'));
-    trigger.addEventListener('click', () => setOpen(trigger, panel, panel.hidden));
+    trigger.addEventListener('click', () => setOpen(trigger, panel, trigger.getAttribute('aria-expanded') !== 'true'));
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
