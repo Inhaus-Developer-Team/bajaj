@@ -136,12 +136,151 @@ function initModelTabs() {
 
 function initQuoteForms() {
   document.querySelectorAll('[data-quote-form]').forEach(form => {
+    // 1. Preselect Model from Query Parameter (?model=slug)
+    const params = new URLSearchParams(window.location.search);
+    const modelParam = params.get('model');
+    if (modelParam) {
+      // ponytail: Hardcoded model slug mapping. If models are dynamic, this should be fetched or generated from the backend.
+      // Map slug names to option values
+      const slugMap = {
+        'pulsar-n125': '2343',
+        'pulsar-ns-160': '2330',
+        'pulsar-180-fi': '2297',
+        'pulsar-ns-200': '2293',
+        'pulsar-ns-200-fi': '2290',
+        'pulsar-n250': '2298',
+        'pulsar-ns400z': '2301',
+        'ct-100-es': '2300',
+        'platina-100': '2295',
+        'ct-125-pro': '2291',
+        'discover-125-st': '2292',
+        'dominar-250': '2296',
+        'dominar-400': '2294'
+      };
+      const modelVal = slugMap[modelParam.toLowerCase()];
+      const selectProduct = form.querySelector('[name="codproducto"]');
+      if (selectProduct && modelVal) {
+        selectProduct.value = modelVal;
+        // Also fire change event to populate inputs if needed
+        selectProduct.dispatchEvent(new Event('change'));
+      }
+    }
+
+    // 2. Sync select elements with hidden input tags for backend api replication
+    const syncFields = () => {
+      const getVal = name => (form.querySelector(`[name="${name}"]`)?.value || '').trim();
+      const getText = name => {
+        const el = form.querySelector(`[name="${name}"]`);
+        return el ? (el.options[el.selectedIndex]?.text || '').trim() : '';
+      };
+      const setVal = (name, val) => {
+        const el = form.querySelector(`[name="${name}"]`);
+        if (el) el.value = val || '';
+      };
+
+      // Ciudad
+      setVal('codciudad', getVal('ciudad'));
+      setVal('ciudadnombre', getText('ciudad'));
+
+      // Tiempo de compra
+      setVal('tiempo_compra_nombre', getText('tiempo_compra'));
+
+      // Forma de pago
+      setVal('cod_forma_pago', getVal('forma_pago'));
+      setVal('forma_pago_dato', getText('forma_pago'));
+    };
+
+    form.querySelectorAll('select, input').forEach(el => {
+      el.addEventListener('change', syncFields);
+      el.addEventListener('input', syncFields);
+    });
+
+    // 3. Payment Method (Forma de Pago) Toggle for Credit Fields
+    const paymentSelect = form.querySelector('[name="forma_pago"]');
+    const creditWrapper = form.querySelector('#credit-fields');
+    if (paymentSelect && creditWrapper) {
+      paymentSelect.addEventListener('change', () => {
+        const isCredit = paymentSelect.value === '10'; // 10 = Crédito
+        creditWrapper.style.display = isCredit ? 'flex' : 'none';
+        
+        // Toggle required attributes on credit fields
+        const creditInputs = creditWrapper.querySelectorAll('input, select');
+        creditInputs.forEach(input => {
+          if (isCredit) {
+            input.setAttribute('required', 'true');
+          } else {
+            input.removeAttribute('required');
+            input.value = ''; // clear values when hidden
+          }
+        });
+      });
+    }
+
+    // 4. Email validation patterns (dynamic borders and text messages)
+    const emailInput = form.querySelector('[name="email"]');
+    const emailMsg = form.querySelector('#mensaje-email');
+    if (emailInput) {
+      emailInput.addEventListener('input', () => {
+        const val = emailInput.value.trim();
+        // ponytail: Naive regex validation for email. Doesn't verify MX records or local part requirements.
+        const isValid = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(val);
+        if (val === '') {
+          emailInput.className = 'text-field';
+          if (emailMsg) emailMsg.textContent = '';
+        } else if (isValid) {
+          emailInput.className = 'text-field is-valid';
+          if (emailMsg) {
+            emailMsg.textContent = 'Email válido';
+            emailMsg.style.color = '#28a745';
+          }
+        } else {
+          emailInput.className = 'text-field is-invalid';
+          if (emailMsg) {
+            emailMsg.textContent = 'Email inválido';
+            emailMsg.style.color = '#dc3545';
+          }
+        }
+      });
+    }
+
+    // 5. Intercept Submit Event and Show simulated success page
     form.addEventListener('submit', event => {
       event.preventDefault();
-      if (!form.reportValidity()) return;
-      form.querySelector('[data-form-success]').hidden = false;
+
+      // Basic validation checks
+      let formIsValid = true;
+
+      // Check browser validity
+      if (!form.checkValidity()) {
+        formIsValid = false;
+        form.reportValidity();
+        return;
+      }
+
+      // Check custom email validation
+      if (emailInput) {
+        const emailVal = emailInput.value.trim();
+        // ponytail: Naive regex validation for email. Doesn't verify MX records or local part requirements.
+        const emailIsValid = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(emailVal);
+        if (!emailIsValid) {
+          formIsValid = false;
+          emailInput.className = 'text-field is-invalid';
+          emailInput.focus();
+          return;
+        }
+      }
+
+      if (formIsValid) {
+        // Hide form inputs wrapper or hide form itself
+        form.style.display = 'none';
+        
+        // Show success state
+        const successMsg = form.parentElement.querySelector('[data-form-success]');
+        if (successMsg) {
+          successMsg.hidden = false;
+        }
+      }
     });
-    form.querySelector('[type="submit"]').disabled = false;
   });
 }
 
