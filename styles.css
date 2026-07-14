@@ -756,3 +756,288 @@ body.body-gray {
     gap: 1rem;
   }
 }
+
+/* ==========================================================================
+   Réplica de Blog Bajaj Ecuador (Webflow)
+   ========================================================================== */
+
+.section.blog {
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+
+.blog-a---wrapper {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  border: 1px solid var(--line);
+  margin-bottom: 3.5rem;
+}
+
+.blog-a---left {
+  padding: clamp(2rem, 5vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.blog-a---left .label-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(11, 11, 12, 0.05);
+  padding: 0.35rem 0.75rem;
+  border-radius: 100px;
+}
+
+.blog-a---left .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.blog-a---left .label {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.blog-a---left h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3.8rem);
+  font-style: italic;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.blog-a---paragraph {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.blog-a---paragraph p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.5;
+}
+
+.blog-a---right {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 25rem;
+}
+
+.blog-a---right .label-third {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--white);
+  padding: 0.35rem 0.75rem;
+  border-radius: 100px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.blog-a---right .dot.black {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.blog-a---right .label.black {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.blog-picture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Grilla inferior y filtros */
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.category-header h5 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-style: italic;
+  text-transform: uppercase;
+}
+
+.category-collection-list {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.category-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 100px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  transition: all 0.2s ease;
+}
+
+.category-item .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: background 0.2s ease;
+}
+
+.category-item:hover, .category-item.active {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--blue);
+}
+
+.category-item:hover .dot, .category-item.active .dot {
+  background: var(--white);
+}
+
+.blog---content {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.blog---block {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  transition: all 0.3s ease;
+}
+
+.blog---image {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.blog---image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.blog---image .label-third {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--white);
+  padding: 0.3rem 0.6rem;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.blog---image .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.blog---image .label {
+  margin: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.blog---text {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.blog---text h5 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-style: italic;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.blog---text p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+/* Responsividad */
+@media (max-width: 62rem) {
+  .blog-a---wrapper {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .blog-a---right {
+    min-height: 20rem;
+    order: -1;
+  }
+  .blog---content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .blog---content {
+    grid-template-columns: 1fr;
+  }
+  .category-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
