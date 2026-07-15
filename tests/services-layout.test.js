@@ -36,3 +36,11 @@ test('usa tarjetas de altura natural y tipografía legible', () => {
 test('oculta visualmente las tarjetas descartadas por el filtro', () => {
   assert.match(css, /\.services-page \.location-card\[hidden\] \{[^}]*display: none;/s);
 });
+
+test('usa el video local y las secciones inferiores de la referencia', () => {
+  assert.match(html, /<video class="home-video" autoplay muted loop playsinline/);
+  assert.match(html, /services\/support\.mp4/);
+  assert.match(html, /class="contact-section"/);
+  assert.match(html, /class="faq-section"/);
+  assert.match(html, /button button--blue" href="\.\.\/cotizar\/">Cotizar/);
+});
