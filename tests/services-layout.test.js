@@ -38,7 +38,11 @@ test('oculta visualmente las tarjetas descartadas por el filtro', () => {
 });
 
 test('mantiene accesibles todos los filtros en viewports bajos', () => {
-  assert.match(css, /\.services-page \.filters \{[^}]*max-height: calc\(100vh - 3rem\);[^}]*overflow-y: auto;/s);
+  assert.match(css, /\.services-page \.filters \{[^}]*top: 6rem;[^}]*max-height: calc\(100vh - 7\.5rem\);[^}]*overflow-y: auto;/s);
+});
+
+test('conserva el foco visible del buscador', () => {
+  assert.doesNotMatch(css, /\.services-page \.search-field input \{[^}]*outline: 0;/s);
 });
 
 test('usa el video local y las secciones inferiores de la referencia', () => {
