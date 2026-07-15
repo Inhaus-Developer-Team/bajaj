@@ -465,7 +465,7 @@ model-quote { display: block; scroll-margin-top: 4.5rem; }
 
 .services-page .directory { padding-block: clamp(4rem, 7vw, 8rem); color: var(--ink); background: var(--blue); }
 .services-page .directory-layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.75rem; align-items: start; }
-.services-page .filters { position: sticky; top: 1.5rem; padding: 1.25rem; background: var(--white); }
+.services-page .filters { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); padding: 1.25rem; overflow-y: auto; background: var(--white); }
 .services-page .search-field { display: grid; grid-template-columns: 1.25rem 1fr; gap: .6rem; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
 .services-page .search-field img { width: 1rem; }
 .services-page .search-field input { min-width: 0; padding: .4rem 0; border: 0; outline: 0; font-size: .77rem; }

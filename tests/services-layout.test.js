@@ -37,6 +37,10 @@ test('oculta visualmente las tarjetas descartadas por el filtro', () => {
   assert.match(css, /\.services-page \.location-card\[hidden\] \{[^}]*display: none;/s);
 });
 
+test('mantiene accesibles todos los filtros en viewports bajos', () => {
+  assert.match(css, /\.services-page \.filters \{[^}]*max-height: calc\(100vh - 3rem\);[^}]*overflow-y: auto;/s);
+});
+
 test('usa el video local y las secciones inferiores de la referencia', () => {
   assert.match(html, /<video class="home-video" autoplay muted loop playsinline/);
   assert.match(html, /services\/support\.mp4/);
