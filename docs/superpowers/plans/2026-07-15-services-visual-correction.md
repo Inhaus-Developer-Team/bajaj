@@ -100,7 +100,8 @@ Replace the second test in `tests/services-layout.test.js` with:
 test('mantiene 155 ubicaciones y agrega siete cadenas aliadas', () => {
   assert.equal((html.match(/class="location-card/g) || []).length, 162);
   assert.equal((html.match(/location-card--chain/g) || []).length, 7);
-  assert.equal((html.match(/location-card--group-start/g) || []).length, 2);
+  assert.equal((html.match(/class="location-group /g) || []).length, 3);
+  assert.equal((html.match(/location-card--group-start/g) || []).length, 0);
   assert.match(html, /data-result-count aria-live="polite">162</);
 });
 
@@ -138,7 +139,7 @@ Expected: `file Bajaj\ Ecuador_files/services/chain-*` identifies six WebP image
 Change the initial result count from `155` to `162`. Immediately before the first `.location-card--partner`, insert these seven articles:
 
 ```html
-<article class="location-card location-card--chain location-card--group-start" data-search="Almacenes España Azuay" data-provinces="Azuay" data-services="Venta"><div class="location-tags"><span>Venta</span></div><img class="location-chain-logo" src="../Bajaj Ecuador_files/services/chain-espana.webp" alt="Almacenes España"><div class="location-places"><p class="location-place"><strong>Azuay</strong></p></div><p class="partner-label">Cadena Aliada</p></article>
+<article class="location-card location-card--chain" data-search="Almacenes España Azuay" data-provinces="Azuay" data-services="Venta"><div class="location-tags"><span>Venta</span></div><img class="location-chain-logo" src="../Bajaj Ecuador_files/services/chain-espana.webp" alt="Almacenes España"><div class="location-places"><p class="location-place"><strong>Azuay</strong></p></div><p class="partner-label">Cadena Aliada</p></article>
 <article class="location-card location-card--chain" data-search="Jaher Azuay" data-provinces="Azuay" data-services="Venta"><div class="location-tags"><span>Venta</span></div><img class="location-chain-logo" src="../Bajaj Ecuador_files/services/chain-jaher.webp" alt="Jaher"><div class="location-places"><p class="location-place"><strong>Azuay</strong></p></div><p class="partner-label">Cadena Aliada</p></article>
 <article class="location-card location-card--chain" data-search="Cresa Azuay" data-provinces="Azuay" data-services="Venta"><div class="location-tags"><span>Venta</span></div><img class="location-chain-logo" src="../Bajaj Ecuador_files/services/chain-cresa.webp" alt="Cresa"><div class="location-places"><p class="location-place"><strong>Azuay</strong></p></div><p class="partner-label">Cadena Aliada</p></article>
 <article class="location-card location-card--chain" data-search="La Ganga Azuay" data-provinces="Azuay" data-services="Venta"><div class="location-tags"><span>Venta</span></div><img class="location-chain-logo" src="../Bajaj Ecuador_files/services/chain-la-ganga.png" alt="La Ganga"><div class="location-places"><p class="location-place"><strong>Azuay</strong></p></div><p class="partner-label">Cadena Aliada</p></article>
@@ -152,7 +153,9 @@ Change the initial result count from `155` to `162`. Immediately before the firs
 Replace the current location-card rules with:
 
 ```css
-.services-page .location-grid { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: .75rem; align-items: start; }
+.services-page .location-grid { display: block; }
+.services-page .location-group { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: .75rem; align-items: start; }
+.services-page .location-group + .location-group { margin-top: 1.65rem; }
 .services-page .location-card { grid-column: span 5; display: flex; flex-direction: column; min-height: 0; padding: 1rem; background: var(--paper); border-radius: .5rem; }
 .services-page .location-card[hidden] { display: none; }
 .services-page .location-tags { display: flex; flex-wrap: wrap; gap: .4rem; min-height: 1.5rem; }
@@ -168,7 +171,6 @@ Replace the current location-card rules with:
 .services-page .location-phone small { font-size: .68rem; font-weight: 700; }
 .services-page .location-card--partner,
 .services-page .location-card--chain { position: relative; grid-column: span 3; margin-top: 1.65rem; }
-.services-page .location-card--group-start { grid-column-start: 1; }
 .services-page .partner-label { position: absolute; top: -1.45rem; left: 0; margin: 0; color: var(--white); font-size: .72rem; font-weight: 700; }
 .services-page .partner-label::before { content: "•"; margin-right: .45rem; }
 .services-page .location-chain-logo { width: 100%; height: 3.5rem; margin: 1rem 0 .35rem; object-fit: contain; }
@@ -177,7 +179,7 @@ Replace the current location-card rules with:
 At `max-width: 75rem`, replace the current Services location-grid override with:
 
 ```css
-.services-page .location-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.services-page .location-group { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .services-page .location-card { grid-column: span 3; }
 .services-page .location-card--partner,
 .services-page .location-card--chain { grid-column: span 2; }
@@ -186,14 +188,13 @@ At `max-width: 75rem`, replace the current Services location-grid override with:
 Remove the current one-column `.location-grid` rule from the `max-width: 62rem` block. In the `max-width: 48rem` block, add:
 
 ```css
-.services-page .location-grid { grid-template-columns: 1fr; }
+.services-page .location-group { grid-template-columns: 1fr; }
 .services-page .location-card,
 .services-page .location-card--partner,
-.services-page .location-card--chain,
-.services-page .location-card--group-start { grid-column: auto; }
+.services-page .location-card--chain { grid-column: auto; }
 ```
 
-Add `location-card--group-start` to the first existing Distribuidor Autorizado article as well. This forces regular stores, chains, and distributors to begin on separate grid rows.
+Wrap the 55 regular cards, seven chains, and 100 distributors in three sibling `.location-group` elements. Independent grids keep categories on separate rows even when filtering hides the first card of a group.
 
 - [ ] **Step 6: Run the directory tests**
 
