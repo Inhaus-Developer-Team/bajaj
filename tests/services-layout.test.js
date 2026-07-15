@@ -16,3 +16,7 @@ test('mantiene las tarjetas del directorio compactas y sin empujar el teléfono 
   assert.match(css, /\.services-page \.location-phone \{[^}]*margin: \.65rem 0 0;/s);
   assert.doesNotMatch(css, /\.services-page \.location-phone \{[^}]*margin: auto 0 0;/s);
 });
+
+test('oculta visualmente las tarjetas descartadas por el filtro', () => {
+  assert.match(css, /\.services-page \.location-card\[hidden\] \{[^}]*display: none;/s);
+});

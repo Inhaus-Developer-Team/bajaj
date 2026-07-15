@@ -482,6 +482,7 @@ model-quote { display: block; scroll-margin-top: 4.5rem; }
 .services-page .active-filters strong { color: var(--blue); }
 .services-page .location-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
 .services-page .location-card { display: flex; flex-direction: column; min-height: 11.5rem; padding: .85rem; background: var(--paper); border-radius: .35rem; }
+.services-page .location-card[hidden] { display: none; }
 .services-page .location-tags { display: flex; flex-wrap: wrap; gap: .35rem; min-height: 1.4rem; }
 .services-page .location-tags span { padding: .15rem .45rem; color: var(--muted); background: var(--white); border-radius: .15rem; font-size: .55rem; }
 .services-page .location-heading { display: flex; justify-content: space-between; gap: .5rem; align-items: center; margin-top: .65rem; }
