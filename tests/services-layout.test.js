@@ -11,10 +11,17 @@ test('usa un hero centrado y tres tarjetas visuales con recursos locales', () =>
   assert.match(html, /services\/repuestos\.webp/);
 });
 
-test('mantiene las tarjetas del directorio compactas y sin empujar el teléfono al fondo', () => {
-  assert.match(css, /\.services-page \.location-card \{[^}]*min-height: 11\.5rem;/s);
-  assert.match(css, /\.services-page \.location-phone \{[^}]*margin: \.65rem 0 0;/s);
-  assert.doesNotMatch(css, /\.services-page \.location-phone \{[^}]*margin: auto 0 0;/s);
+test('mantiene 155 ubicaciones y agrega siete cadenas aliadas', () => {
+  assert.equal((html.match(/class="location-card/g) || []).length, 162);
+  assert.equal((html.match(/location-card--chain/g) || []).length, 7);
+  assert.equal((html.match(/location-card--group-start/g) || []).length, 2);
+  assert.match(html, /data-result-count aria-live="polite">162</);
+});
+
+test('usa tarjetas de altura natural y tipografía legible', () => {
+  assert.match(css, /\.services-page \.location-card \{[^}]*min-height: 0;/s);
+  assert.match(css, /\.services-page \.location-heading h3 \{[^}]*font-size: 1\.15rem;/s);
+  assert.doesNotMatch(css, /\.services-page \.location-card \{[^}]*min-height: 11\.5rem;/s);
 });
 
 test('oculta visualmente las tarjetas descartadas por el filtro', () => {
