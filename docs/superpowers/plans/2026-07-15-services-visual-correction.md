@@ -278,7 +278,21 @@ Change the Contact heading, FAQ heading, and FAQ button to:
 <a class="button button--blue" href="../cotizar/">Cotizar <span aria-hidden="true">→</span></a>
 ```
 
-Replace the three Unicode Contact icons with small inline SVG icons representing a credit card, basket, and headset, each using `stroke="currentColor"`, `fill="none"`, `viewBox="0 0 24 24"`, and `aria-hidden="true"`. Replace each Contact link's `↗` with an inline 16px copy/message SVG. Keep the five existing `<details>` elements and all current Contact destinations unchanged.
+Replace the three Unicode Contact icons with these inline SVGs, in card order:
+
+```html
+<span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="1"></rect><path d="M3 9h18"></path></svg></span>
+<span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 9h14l-1.2 10H6.2L5 9Z"></path><path d="m8 9 4-6 4 6"></path></svg></span>
+<span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 14v-2a8 8 0 0 1 16 0v2"></path><path d="M4 14a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2v-3ZM20 14a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2v-3ZM17 19c0 1.1-.9 2-2 2h-3"></path></svg></span>
+```
+
+Replace each Contact link's `↗` with this copy/message icon:
+
+```html
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="7" width="12" height="12" rx="1"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+```
+
+Keep the five existing `<details>` elements and all current Contact destinations unchanged.
 
 - [ ] **Step 6: Implement the three supplied layouts**
 
