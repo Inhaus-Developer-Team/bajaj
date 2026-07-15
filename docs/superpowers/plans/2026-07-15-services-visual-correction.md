@@ -100,6 +100,7 @@ Replace the second test in `tests/services-layout.test.js` with:
 test('mantiene 155 ubicaciones y agrega siete cadenas aliadas', () => {
   assert.equal((html.match(/class="location-card/g) || []).length, 162);
   assert.equal((html.match(/location-card--chain/g) || []).length, 7);
+  assert.equal((html.match(/location-card--group-start/g) || []).length, 2);
   assert.match(html, /data-result-count aria-live="polite">162</);
 });
 
@@ -137,7 +138,7 @@ Expected: `file Bajaj\ Ecuador_files/services/chain-*` identifies six WebP image
 Change the initial result count from `155` to `162`. Immediately before the first `.location-card--partner`, insert these seven articles:
 
 ```html
-<article class="location-card location-card--chain" data-search="Almacenes España Azuay" data-provinces="Azuay" data-services="Venta"><div class="location-tags"><span>Venta</span></div><img class="location-chain-logo" src="../Bajaj Ecuador_files/services/chain-espana.webp" alt="Almacenes España"><div class="location-places"><p class="location-place"><strong>Azuay</strong></p></div><p class="partner-label">Cadena Aliada</p></article>
+<article class="location-card location-card--chain location-card--group-start" data-search="Almacenes España Azuay" data-provinces="Azuay" data-services="Venta"><div class="location-tags"><span>Venta</span></div><img class="location-chain-logo" src="../Bajaj Ecuador_files/services/chain-espana.webp" alt="Almacenes España"><div class="location-places"><p class="location-place"><strong>Azuay</strong></p></div><p class="partner-label">Cadena Aliada</p></article>
 <article class="location-card location-card--chain" data-search="Jaher Azuay" data-provinces="Azuay" data-services="Venta"><div class="location-tags"><span>Venta</span></div><img class="location-chain-logo" src="../Bajaj Ecuador_files/services/chain-jaher.webp" alt="Jaher"><div class="location-places"><p class="location-place"><strong>Azuay</strong></p></div><p class="partner-label">Cadena Aliada</p></article>
 <article class="location-card location-card--chain" data-search="Cresa Azuay" data-provinces="Azuay" data-services="Venta"><div class="location-tags"><span>Venta</span></div><img class="location-chain-logo" src="../Bajaj Ecuador_files/services/chain-cresa.webp" alt="Cresa"><div class="location-places"><p class="location-place"><strong>Azuay</strong></p></div><p class="partner-label">Cadena Aliada</p></article>
 <article class="location-card location-card--chain" data-search="La Ganga Azuay" data-provinces="Azuay" data-services="Venta"><div class="location-tags"><span>Venta</span></div><img class="location-chain-logo" src="../Bajaj Ecuador_files/services/chain-la-ganga.png" alt="La Ganga"><div class="location-places"><p class="location-place"><strong>Azuay</strong></p></div><p class="partner-label">Cadena Aliada</p></article>
@@ -167,6 +168,7 @@ Replace the current location-card rules with:
 .services-page .location-phone small { font-size: .68rem; font-weight: 700; }
 .services-page .location-card--partner,
 .services-page .location-card--chain { position: relative; grid-column: span 3; margin-top: 1.65rem; }
+.services-page .location-card--group-start { grid-column-start: 1; }
 .services-page .partner-label { position: absolute; top: -1.45rem; left: 0; margin: 0; color: var(--white); font-size: .72rem; font-weight: 700; }
 .services-page .partner-label::before { content: "•"; margin-right: .45rem; }
 .services-page .location-chain-logo { width: 100%; height: 3.5rem; margin: 1rem 0 .35rem; object-fit: contain; }
@@ -187,8 +189,11 @@ Remove the current one-column `.location-grid` rule from the `max-width: 62rem` 
 .services-page .location-grid { grid-template-columns: 1fr; }
 .services-page .location-card,
 .services-page .location-card--partner,
-.services-page .location-card--chain { grid-column: auto; }
+.services-page .location-card--chain,
+.services-page .location-card--group-start { grid-column: auto; }
 ```
+
+Add `location-card--group-start` to the first existing Distribuidor Autorizado article as well. This forces regular stores, chains, and distributors to begin on separate grid rows.
 
 - [ ] **Step 6: Run the directory tests**
 
@@ -265,14 +270,15 @@ Use:
 
 - [ ] **Step 5: Correct the FAQ emphasis and button**
 
-Change the FAQ heading and button to:
+Change the Contact heading, FAQ heading, and FAQ button to:
 
 ```html
+<h2><em>Obtén</em> ayuda de soporte, ventas<br>o expertos.</h2>
 <h2><em>¿Tienes preguntas?</em><br>Tenemos respuestas.</h2>
 <a class="button button--blue" href="../cotizar/">Cotizar <span aria-hidden="true">→</span></a>
 ```
 
-Keep the five existing `<details>` elements and all current Contact links unchanged.
+Replace the three Unicode Contact icons with small inline SVG icons representing a credit card, basket, and headset, each using `stroke="currentColor"`, `fill="none"`, `viewBox="0 0 24 24"`, and `aria-hidden="true"`. Replace each Contact link's `↗` with an inline 16px copy/message SVG. Keep the five existing `<details>` elements and all current Contact destinations unchanged.
 
 - [ ] **Step 6: Implement the three supplied layouts**
 
@@ -282,31 +288,36 @@ Replace the Services support/contact/FAQ rules with:
 .services-page .support-banner { position: relative; min-height: clamp(30rem, 42vw, 48rem); margin: 1.25rem; color: var(--white); background: var(--ink); border-radius: .75rem; overflow: hidden; }
 .services-page .support-banner .home-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .services-page .support-banner::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, .38); }
-.services-page .support-banner__overlay { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.25rem; min-height: clamp(30rem, 42vw, 48rem); text-align: center; }
+.services-page .support-banner__overlay { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 1.25rem; min-height: clamp(30rem, 42vw, 48rem); padding-bottom: clamp(5rem, 9vw, 9rem); text-align: center; }
 .services-page .support-banner h2 { max-width: 28ch; margin: 0; font-size: clamp(2rem, 3.2vw, 3.4rem); line-height: 1; letter-spacing: -.04em; text-transform: none; }
 
-.services-page .contact-section { position: relative; padding-block: var(--section); color: var(--white); background: var(--blue); overflow: hidden; }
+.services-page .directory > .page-width,
+.services-page .faq-section > .page-width { width: min(calc(100% - (var(--gutter) * 2)), 85rem); }
+.services-page .contact-section { position: relative; margin: 1.25rem; padding-block: var(--section); color: var(--white); background: var(--blue); border-radius: .75rem; overflow: hidden; }
 .services-page .contact-section::before { content: ''; position: absolute; inset: 0; background: url("Bajaj Ecuador_files/68d45006e42304feb74e30e3_Hero B Background.png") center / min(62rem, 80%) 115% no-repeat; filter: invert(1); opacity: .45; }
 .services-page .contact-section .page-width { position: relative; z-index: 1; }
 .services-page .contact-section .eyebrow { text-align: center; }
 .services-page .contact-section h2 { max-width: 24ch; margin: 1rem auto 0; font-size: clamp(2.5rem, 4vw, 4.25rem); line-height: .95; letter-spacing: -.05em; text-align: center; text-transform: none; }
-.services-page .contact-section h2 em { display: inline; color: inherit; }
+.services-page .contact-section h2 em { display: inline; color: inherit; font-style: italic; }
 .services-page .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; width: min(100%, 70rem); margin: 4rem auto 0; }
 .services-page .contact-card { min-height: 16rem; padding: 2rem; background: var(--blue-dark); border: 0; border-radius: .75rem; }
-.services-page .contact-icon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; color: var(--white); border: 2px solid currentColor; font-size: 1rem; }
+.services-page .contact-icon { display: block; width: 2.25rem; height: 2.25rem; color: var(--white); }
+.services-page .contact-icon svg { width: 100%; height: 100%; }
 .services-page .contact-card h3 { margin: 2rem 0 .5rem; font-size: 1.4rem; text-transform: none; }
 .services-page .contact-card p { margin: 0; color: rgba(255,255,255,.72); }
 .services-page .contact-card a { display: inline-flex; align-items: center; gap: .75rem; margin-top: 1.5rem; padding: .75rem 1rem; color: var(--ink); background: var(--white); border: 0; border-radius: .5rem; font-size: .78rem; font-weight: 700; }
+.services-page .contact-card a svg { flex: 0 0 auto; width: 1rem; height: 1rem; }
 
 .services-page .faq-section { padding-block: var(--section); color: var(--ink); background: var(--white); }
 .services-page .faq-layout { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(3rem, 8vw, 8rem); }
 .services-page .faq-intro { position: static; }
-.services-page .faq-intro h2 { margin: 1rem 0 1.5rem; font-size: clamp(2.3rem, 4vw, 3.5rem); line-height: .96; letter-spacing: -.04em; text-transform: none; }
+.services-page .faq-intro h2 { margin: 1rem 0 1.5rem; font-size: clamp(2rem, 2.8vw, 2.5rem); line-height: .96; letter-spacing: -.04em; text-transform: none; }
 .services-page .faq-intro h2 em { display: inline; color: inherit; font-weight: 400; }
 .services-page .faq-intro > p:not(.eyebrow) { max-width: 24rem; margin: 0 0 1.25rem; color: var(--muted); }
 .services-page .faq-list { display: grid; gap: .5rem; border: 0; }
 .services-page .faq-list details { background: var(--paper); border: 0; border-radius: .75rem; }
-.services-page .faq-list summary { display: grid; grid-template-columns: 1fr auto; gap: 2rem; padding: 1.7rem 2rem; list-style: none; cursor: pointer; font-size: 1rem; font-weight: 700; }
+.services-page .faq-list summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2rem; min-height: 5.5rem; padding: 1.7rem 2rem; list-style: none; cursor: pointer; font-size: 1rem; font-weight: 700; }
+.services-page .faq-list summary::-webkit-details-marker { display: none; }
 .services-page .faq-list summary span { color: var(--ink); font-size: 1.6rem; line-height: .7; transition: transform .2s ease; }
 .services-page .faq-list details[open] summary span { transform: rotate(45deg); }
 .services-page .faq-list details p { max-width: 45rem; margin: 0; padding: 0 4rem 1.7rem 2rem; color: var(--muted); }
@@ -316,7 +327,8 @@ Replace the current Services support/contact/FAQ rules inside `max-width: 48rem`
 
 ```css
 .services-page .support-banner { min-height: 28rem; margin: .75rem; }
-.services-page .support-banner__overlay { min-height: 28rem; padding: 2rem 1rem; }
+.services-page .support-banner__overlay { min-height: 28rem; padding: 2rem 1rem 4rem; }
+.services-page .contact-section { margin: .75rem; }
 .services-page .contact-grid,
 .services-page .faq-layout { grid-template-columns: 1fr; }
 .services-page .contact-card { min-height: 0; padding: 1.5rem; }
