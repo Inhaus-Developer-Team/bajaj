@@ -218,20 +218,23 @@ git commit -m "feat: complete services directory cards"
 - Modify: `servicios/index.html:254-285`
 - Modify: `styles.css:510-551`
 - Modify: `styles.css:696-704`
-- Create: `Bajaj Ecuador_files/services/support.mp4`
 
 **Interfaces:**
 - Consumes: existing `.home-video` reduced-motion behavior in untouched `app.js`, shared `.button`, native `<details>`, and existing contact links/copy.
-- Produces: local autoplay video banner, blue Contact cards, and white two-column FAQ.
+- Produces: remote autoplay video banner, blue Contact cards, and white two-column FAQ.
 
 - [ ] **Step 1: Write failing structure tests**
 
 Append:
 
 ```js
-test('usa el video local y las secciones inferiores de la referencia', () => {
+test('usa el video remoto sin guardar una copia local', () => {
   assert.match(html, /<video class="home-video" autoplay muted loop playsinline/);
-  assert.match(html, /services\/support\.mp4/);
+  assert.match(html, /69b493f2fc51281d028123b6\.mp4/);
+  assert.equal(fs.existsSync('Bajaj Ecuador_files/services/support.mp4'), false);
+});
+
+test('usa las secciones inferiores de la referencia', () => {
   assert.match(html, /class="contact-section"/);
   assert.match(html, /class="faq-section"/);
   assert.match(html, /button button--blue" href="\.\.\/cotizar\/">Cotizar/);
@@ -246,13 +249,9 @@ node --test tests/services-layout.test.js
 
 Expected: failure because the support section still uses an image.
 
-- [ ] **Step 3: Download the supplied video locally**
+- [ ] **Step 3: Use the supplied video URL directly**
 
-```bash
-curl -L 'https://assets.cdn.filesafe.space/FPRaVFw7tx93l0a2mBcd/media/69b493f2fc51281d028123b6.mp4' -o 'Bajaj Ecuador_files/services/support.mp4'
-```
-
-Expected: `file 'Bajaj Ecuador_files/services/support.mp4'` identifies an MP4 video.
+Do not download or commit a local MP4 copy.
 
 - [ ] **Step 4: Replace the support image with native video**
 
@@ -260,7 +259,7 @@ Use:
 
 ```html
 <section class="support-banner">
-  <video class="home-video" autoplay muted loop playsinline preload="metadata" poster="../Bajaj Ecuador_files/services/support.jpg"><source src="../Bajaj Ecuador_files/services/support.mp4" type="video/mp4"></video>
+  <video class="home-video" autoplay muted loop playsinline preload="metadata" poster="../Bajaj Ecuador_files/services/support.jpg"><source src="https://assets.cdn.filesafe.space/FPRaVFw7tx93l0a2mBcd/media/69b493f2fc51281d028123b6.mp4" type="video/mp4"></video>
   <div class="support-banner__overlay page-width">
     <p class="eyebrow">Servicio BAJAJ</p>
     <h2>Respaldo que se siente en cada rodada</h2>
@@ -363,7 +362,7 @@ Expected: all tests pass and both syntax checks exit 0.
 - [ ] **Step 8: Commit the lower sections**
 
 ```bash
-git add servicios/index.html styles.css tests/services-layout.test.js 'Bajaj Ecuador_files/services/support.mp4'
+git add servicios/index.html styles.css tests/services-layout.test.js docs/superpowers/plans/2026-07-15-services-visual-correction.md docs/superpowers/specs/2026-07-15-services-visual-correction-design.md
 git commit -m "feat: match services support sections"
 ```
 

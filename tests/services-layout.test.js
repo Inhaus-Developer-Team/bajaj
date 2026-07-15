@@ -45,9 +45,13 @@ test('conserva el foco visible del buscador', () => {
   assert.doesNotMatch(css, /\.services-page \.search-field input \{[^}]*outline: 0;/s);
 });
 
-test('usa el video local y las secciones inferiores de la referencia', () => {
+test('usa el video remoto sin guardar una copia local', () => {
   assert.match(html, /<video class="home-video" autoplay muted loop playsinline/);
-  assert.match(html, /services\/support\.mp4/);
+  assert.match(html, /src="https:\/\/assets\.cdn\.filesafe\.space\/FPRaVFw7tx93l0a2mBcd\/media\/69b493f2fc51281d028123b6\.mp4"/);
+  assert.equal(fs.existsSync('Bajaj Ecuador_files/services/support.mp4'), false);
+});
+
+test('usa las secciones inferiores de la referencia', () => {
   assert.match(html, /class="contact-section"/);
   assert.match(html, /class="faq-section"/);
   assert.match(html, /button button--blue" href="\.\.\/cotizar\/">Cotizar/);

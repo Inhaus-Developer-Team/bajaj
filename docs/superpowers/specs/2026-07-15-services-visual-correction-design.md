@@ -36,7 +36,7 @@ En tablet se reducirá el número de columnas según el ancho disponible; en mó
 
 ### Banner de video
 
-Después del directorio aparecerá un video dentro de un contenedor blanco con margen exterior, esquinas redondeadas y una capa oscura. El recurso indicado por el usuario se guardará localmente y usará `autoplay`, `muted`, `loop` y `playsinline`, reutilizando la clase compartida que respeta `prefers-reduced-motion`. El texto “Servicio BAJAJ”, el título y el botón Cotizar estarán centrados sobre el video. Si el video no carga, el fondo oscuro mantendrá el contraste y la sección seguirá siendo legible.
+Después del directorio aparecerá un video dentro de un contenedor blanco con margen exterior, esquinas redondeadas y una capa oscura. El recurso indicado por el usuario se cargará directamente desde su URL remota, sin guardar una copia local, y usará `autoplay`, `muted`, `loop` y `playsinline`, reutilizando la clase compartida que respeta `prefers-reduced-motion`. El texto “Servicio BAJAJ”, el título y el botón Cotizar estarán centrados sobre el video. Si el video no carga, el fondo oscuro mantendrá el contraste y la sección seguirá siendo legible.
 
 ### Contacto
 
