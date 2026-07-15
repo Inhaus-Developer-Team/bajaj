@@ -480,7 +480,8 @@ model-quote { display: block; scroll-margin-top: 4.5rem; }
 .services-page .directory-results { min-width: 0; }
 .services-page .active-filters { display: flex; align-items: center; gap: .75rem; min-height: 3.75rem; margin-bottom: 1.25rem; padding: 1rem 1.25rem; background: var(--white); font-size: .72rem; }
 .services-page .active-filters strong { color: var(--blue); }
-.services-page .location-grid { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: .75rem; align-items: start; }
+.services-page .location-grid { display: block; }
+.services-page .location-group { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: .75rem; align-items: start; }
 .services-page .location-card { grid-column: span 5; display: flex; flex-direction: column; min-height: 0; padding: 1rem; background: var(--paper); border-radius: .5rem; }
 .services-page .location-card[hidden] { display: none; }
 .services-page .location-tags { display: flex; flex-wrap: wrap; gap: .4rem; min-height: 1.5rem; }
@@ -497,7 +498,6 @@ model-quote { display: block; scroll-margin-top: 4.5rem; }
 .services-page .location-phone a { font-weight: 700; }
 .services-page .location-card--partner,
 .services-page .location-card--chain { position: relative; grid-column: span 3; margin-top: 1.65rem; }
-.services-page .location-card--group-start { grid-column-start: 1; }
 .services-page .partner-label { position: absolute; top: -1.45rem; left: 0; margin: 0; color: var(--white); font-size: .72rem; font-weight: 700; }
 .services-page .partner-label::before { content: "•"; margin-right: .45rem; }
 .services-page .location-chain-logo { width: 100%; height: 3.5rem; margin: 1rem 0 .35rem; object-fit: contain; }
@@ -630,7 +630,7 @@ model-quote { display: block; scroll-margin-top: 4.5rem; }
 
 @media (max-width: 75rem) {
   .model-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .services-page .location-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .services-page .location-group { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .services-page .location-card { grid-column: span 3; }
   .services-page .location-card--partner,
   .services-page .location-card--chain { grid-column: span 2; }
@@ -697,11 +697,10 @@ model-quote { display: block; scroll-margin-top: 4.5rem; }
   .services-page .service-type { padding: 1.25rem; }
   .services-page .service-type__media { height: 18rem; }
   .services-page .directory-layout { grid-template-columns: 1fr; }
-  .services-page .location-grid { grid-template-columns: 1fr; }
+  .services-page .location-group { grid-template-columns: 1fr; }
   .services-page .location-card,
   .services-page .location-card--partner,
-  .services-page .location-card--chain,
-  .services-page .location-card--group-start { grid-column: auto; }
+  .services-page .location-card--chain { grid-column: auto; }
   .services-page .filters { position: static; }
   .services-page .filter-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .services-page .support-banner,

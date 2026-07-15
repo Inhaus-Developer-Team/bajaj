@@ -14,8 +14,17 @@ test('usa un hero centrado y tres tarjetas visuales con recursos locales', () =>
 test('mantiene 155 ubicaciones y agrega siete cadenas aliadas', () => {
   assert.equal((html.match(/class="location-card/g) || []).length, 162);
   assert.equal((html.match(/location-card--chain/g) || []).length, 7);
-  assert.equal((html.match(/location-card--group-start/g) || []).length, 2);
   assert.match(html, /data-result-count aria-live="polite">162</);
+});
+
+test('separa ubicaciones, cadenas y distribuidores en tres grids estructurales', () => {
+  assert.deepEqual(
+    [...html.matchAll(/class="location-group location-group--(regular|chain|partner)"/g)].map(([, type]) => type),
+    ['regular', 'chain', 'partner']
+  );
+  assert.equal((html.match(/location-card--group-start/g) || []).length, 0);
+  assert.match(css, /\.services-page \.location-grid \{[^}]*display: block;/s);
+  assert.match(css, /\.services-page \.location-group \{[^}]*display: grid;[^}]*grid-template-columns: repeat\(15,/s);
 });
 
 test('usa tarjetas de altura natural y tipografía legible', () => {
