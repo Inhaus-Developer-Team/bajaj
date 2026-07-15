@@ -1,180 +1,378 @@
-# Services Visual Correction Implementation Plan
+# Services Visual and Functional Correction Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Reproduce the public Bajaj Services hero and service cards, then compact the directory cards to match the supplied reference.
+**Goal:** Fix the Services directory filter and reproduce the supplied card, video, Contact, and FAQ references.
 
-**Architecture:** Keep the existing static page and filter logic. Change only service-specific HTML/CSS and add one missing local image; the shared header, footer, and `app.js` remain untouched.
+**Architecture:** Keep the existing static page and `services.js` filtering contract. Correct visibility in CSS, add the seven missing chain records to the same grid, and restyle only Services-specific HTML/CSS; shared navigation, footer, and `app.js` remain untouched.
 
 **Tech Stack:** Static HTML, CSS, vanilla JavaScript, Node built-in test runner, Python static server.
 
 ## Global Constraints
 
-- Work only on `feat/static-replica`.
+- Work only on `feat/static-replica` in `/Users/inhaus/Documents/Bajaj/.worktrees/static-replica`.
 - Do not modify `app.js`, `<site-header>`, or `<site-footer>`.
-- Keep all 155 location records and their filter attributes unchanged.
-- Use local assets at runtime; add no dependency.
+- Preserve all 155 existing location records and add exactly seven allied-chain records.
+- Use local assets at runtime and add no dependency.
+- Keep the supplied video, directory filters, FAQ accordions, and responsive layouts accessible.
 
 ---
 
-### Task 1: Rebuild the top of Services
+### Task 1: Fix the visible filter regression
 
 **Files:**
-- Modify: `servicios/index.html:16-35`
-- Modify: `styles.css:447-468`
-- Create: `Bajaj Ecuador_files/services/repuestos.webp`
+- Modify: `tests/services-layout.test.js`
+- Modify: `styles.css:482-503`
 
 **Interfaces:**
-- Consumes: existing `.services-hero`, `.service-types`, `.service-type` markup and local Bajaj assets.
-- Produces: a centered hero and three image cards; the first card continues linking to `#directorio`.
+- Consumes: `services.js` setting `card.hidden = !show` on every `.location-card`.
+- Produces: `.services-page .location-card[hidden] { display: none; }`, so all search, province, service, and clear operations become visible without new JavaScript state.
 
-- [ ] **Step 1: Save the missing original repuestos image locally**
+- [ ] **Step 1: Write the failing CSS regression test**
 
-```bash
-curl -L 'https://cdn.prod.website-files.com/68d45004e42304feb74e3006/698b87229ea196d08b4adcb1_wepper-elrosa1001.webp' \
-  -o 'Bajaj Ecuador_files/services/repuestos.webp'
+Append this test to `tests/services-layout.test.js`:
+
+```js
+test('oculta visualmente las tarjetas descartadas por el filtro', () => {
+  assert.match(css, /\.services-page \.location-card\[hidden\] \{[^}]*display: none;/s);
+});
 ```
 
-Expected: the file exists and is a valid WebP image.
+- [ ] **Step 2: Run the test and confirm the regression**
 
-- [ ] **Step 2: Replace the split hero and text-only service types**
+Run:
 
-Use the existing hero copy inside a centered `.services-hero__copy`, remove `.services-hero__media`, and use this complete service grid:
+```bash
+node --test tests/services-layout.test.js
+```
+
+Expected: one failure because the `[hidden]` override is absent.
+
+- [ ] **Step 3: Add the minimal root-cause fix**
+
+Place this immediately after the base `.location-card` rule in `styles.css`:
+
+```css
+.services-page .location-card[hidden] { display: none; }
+```
+
+- [ ] **Step 4: Run both Services test files**
+
+Run:
+
+```bash
+node --test tests/services-filter.test.js tests/services-layout.test.js
+```
+
+Expected: all tests pass.
+
+- [ ] **Step 5: Commit the filter correction**
+
+```bash
+git add styles.css tests/services-layout.test.js
+git commit -m "fix: restore services filter visibility"
+```
+
+### Task 2: Add chain cards and compact all directory card variants
+
+**Files:**
+- Modify: `tests/services-layout.test.js`
+- Modify: `servicios/index.html:43-250`
+- Modify: `styles.css:479-509`
+- Modify: `styles.css:627-704`
+- Create: `Bajaj Ecuador_files/services/chain-espana.webp`
+- Create: `Bajaj Ecuador_files/services/chain-jaher.webp`
+- Create: `Bajaj Ecuador_files/services/chain-cresa.webp`
+- Create: `Bajaj Ecuador_files/services/chain-la-ganga.png`
+- Create: `Bajaj Ecuador_files/services/chain-marcimex.webp`
+- Create: `Bajaj Ecuador_files/services/chain-unicomer.webp`
+- Create: `Bajaj Ecuador_files/services/chain-unnoparts.webp`
+
+**Interfaces:**
+- Consumes: `.location-grid`, `.location-card`, and the `data-search`, `data-provinces`, `data-services` contract from `services.js`.
+- Produces: 162 filterable cards: regular cards spanning five of 15 desktop grid tracks and partner/chain cards spanning three tracks.
+
+- [ ] **Step 1: Replace the obsolete compact-card test with inventory tests**
+
+Replace the second test in `tests/services-layout.test.js` with:
+
+```js
+test('mantiene 155 ubicaciones y agrega siete cadenas aliadas', () => {
+  assert.equal((html.match(/class="location-card/g) || []).length, 162);
+  assert.equal((html.match(/location-card--chain/g) || []).length, 7);
+  assert.match(html, /data-result-count aria-live="polite">162</);
+});
+
+test('usa tarjetas de altura natural y tipografía legible', () => {
+  assert.match(css, /\.services-page \.location-card \{[^}]*min-height: 0;/s);
+  assert.match(css, /\.services-page \.location-heading h3 \{[^}]*font-size: 1\.15rem;/s);
+  assert.doesNotMatch(css, /\.services-page \.location-card \{[^}]*min-height: 11\.5rem;/s);
+});
+```
+
+- [ ] **Step 2: Run the inventory tests and confirm they fail**
+
+```bash
+node --test tests/services-layout.test.js
+```
+
+Expected: failures for 162 cards, seven chains, and natural card height.
+
+- [ ] **Step 3: Download the seven source logos locally**
+
+```bash
+curl -L 'https://cdn.prod.website-files.com/68d45006e42304feb74e30af/698b94f89fecc9c5b041b6b4_logos%20tiendas%20de%20cadenas%20byn-01.webp' -o 'Bajaj Ecuador_files/services/chain-espana.webp'
+curl -L 'https://cdn.prod.website-files.com/68d45006e42304feb74e30af/698b9522046090d1b1cfaaf0_logos%20tiendas%20de%20cadenas%20byn-02.webp' -o 'Bajaj Ecuador_files/services/chain-jaher.webp'
+curl -L 'https://cdn.prod.website-files.com/68d45006e42304feb74e30af/698b951397d4f68a9fad22cf_logos%20tiendas%20de%20cadenas%20byn-03.webp' -o 'Bajaj Ecuador_files/services/chain-cresa.webp'
+curl -L 'https://cdn.prod.website-files.com/68d45006e42304feb74e30af/698f668014dc6a7867d02b47_La%20Ganga.png' -o 'Bajaj Ecuador_files/services/chain-la-ganga.png'
+curl -L 'https://cdn.prod.website-files.com/68d45006e42304feb74e30af/698b95487208c2bdbd53e23e_logos%20tiendas%20de%20cadenas%20byn-05.webp' -o 'Bajaj Ecuador_files/services/chain-marcimex.webp'
+curl -L 'https://cdn.prod.website-files.com/68d45006e42304feb74e30af/698b95619b5617f531ce9762_logos%20tiendas%20de%20cadenas%20byn-06.webp' -o 'Bajaj Ecuador_files/services/chain-unicomer.webp'
+curl -L 'https://cdn.prod.website-files.com/68d45006e42304feb74e30af/698b956e64db55b6d8367cd5_logos%20tiendas%20de%20cadenas%20byn-07.webp' -o 'Bajaj Ecuador_files/services/chain-unnoparts.webp'
+```
+
+Expected: `file Bajaj\ Ecuador_files/services/chain-*` identifies six WebP images and one PNG.
+
+- [ ] **Step 4: Add the seven filterable chain cards**
+
+Change the initial result count from `155` to `162`. Immediately before the first `.location-card--partner`, insert these seven articles:
 
 ```html
-<a class="service-type service-type--primary" href="#directorio">
-  <img class="service-type__media" src="../Bajaj Ecuador_files/697cf4fc09a541ba766a798a_Cuenca-p-1080.jpeg" alt="Punto de venta Bajaj">
-  <h2>Puntos de venta</h2>
-  <p>Encuentra Bajaj en nuestras tiendas propias, distribuidores autorizados y cadenas aliadas.</p>
-</a>
-<article class="service-type">
-  <img class="service-type__media" src="../Bajaj Ecuador_files/services/repuestos.webp" alt="Repuestos originales Bajaj">
-  <h2>Repuestos</h2>
-  <p>Disponibilidad a nivel nacional. Recuerda el original es el ROSA. Únicos con este respaldo.</p>
-</article>
-<article class="service-type">
-  <img class="service-type__media" src="../Bajaj Ecuador_files/697cd79c51e857bee3cee576_Taller_Machala01.jpeg" alt="Servicio técnico Bajaj">
-  <h2>Servicio técnico</h2>
-  <p>Especializados en mantenimiento y reparación, te damos atención confiable.</p>
-</article>
+<article class="location-card location-card--chain" data-search="Almacenes España Azuay" data-provinces="Azuay" data-services="Venta"><div class="location-tags"><span>Venta</span></div><img class="location-chain-logo" src="../Bajaj Ecuador_files/services/chain-espana.webp" alt="Almacenes España"><div class="location-places"><p class="location-place"><strong>Azuay</strong></p></div><p class="partner-label">Cadena Aliada</p></article>
+<article class="location-card location-card--chain" data-search="Jaher Azuay" data-provinces="Azuay" data-services="Venta"><div class="location-tags"><span>Venta</span></div><img class="location-chain-logo" src="../Bajaj Ecuador_files/services/chain-jaher.webp" alt="Jaher"><div class="location-places"><p class="location-place"><strong>Azuay</strong></p></div><p class="partner-label">Cadena Aliada</p></article>
+<article class="location-card location-card--chain" data-search="Cresa Azuay" data-provinces="Azuay" data-services="Venta"><div class="location-tags"><span>Venta</span></div><img class="location-chain-logo" src="../Bajaj Ecuador_files/services/chain-cresa.webp" alt="Cresa"><div class="location-places"><p class="location-place"><strong>Azuay</strong></p></div><p class="partner-label">Cadena Aliada</p></article>
+<article class="location-card location-card--chain" data-search="La Ganga Azuay" data-provinces="Azuay" data-services="Venta"><div class="location-tags"><span>Venta</span></div><img class="location-chain-logo" src="../Bajaj Ecuador_files/services/chain-la-ganga.png" alt="La Ganga"><div class="location-places"><p class="location-place"><strong>Azuay</strong></p></div><p class="partner-label">Cadena Aliada</p></article>
+<article class="location-card location-card--chain" data-search="Marcimex Bolívar" data-provinces="Bolívar" data-services="Venta"><div class="location-tags"><span>Venta</span></div><img class="location-chain-logo" src="../Bajaj Ecuador_files/services/chain-marcimex.webp" alt="Marcimex"><div class="location-places"><p class="location-place"><strong>Bolívar</strong></p></div><p class="partner-label">Cadena Aliada</p></article>
+<article class="location-card location-card--chain" data-search="Unicomer Bolívar" data-provinces="Bolívar" data-services="Venta"><div class="location-tags"><span>Venta</span></div><img class="location-chain-logo" src="../Bajaj Ecuador_files/services/chain-unicomer.webp" alt="Unicomer"><div class="location-places"><p class="location-place"><strong>Bolívar</strong></p></div><p class="partner-label">Cadena Aliada</p></article>
+<article class="location-card location-card--chain" data-search="UnnoParts Azuay" data-provinces="Azuay" data-services="Venta"><div class="location-tags"><span>Venta</span></div><img class="location-chain-logo" src="../Bajaj Ecuador_files/services/chain-unnoparts.webp" alt="UnnoParts"><div class="location-places"><p class="location-place"><strong>Azuay</strong></p></div><p class="partner-label">Cadena Aliada</p></article>
 ```
 
-Remove the decorative numbers and diagonal arrows.
+- [ ] **Step 5: Implement the compact desktop and responsive grids**
 
-- [ ] **Step 3: Implement the centered hero and visual card grid**
-
-Replace the current hero and service-type rules with:
+Replace the current location-card rules with:
 
 ```css
-.services-page .services-hero { min-height: 28.5rem; padding: 5.25rem 0 4.75rem; background: var(--white) url("Bajaj Ecuador_files/68d45006e42304feb74e30e3_Hero B Background.png") center bottom / min(78rem, 100%) auto no-repeat; }
-.services-page .services-hero__grid { display: block; min-height: 0; }
-.services-page .services-hero__copy { display: flex; flex-direction: column; align-items: center; max-width: 48rem; margin-inline: auto; padding: 0; text-align: center; }
-.services-page .services-hero h1 { max-width: 18ch; margin: 1rem 0 0; font-size: clamp(2.75rem, 4vw, 3.5rem); font-weight: 700; line-height: .95; letter-spacing: -.055em; text-transform: none; }
-.services-page .services-hero .lead { max-width: 35rem; margin: 2rem 0 0; }
-.services-page .hours { margin: 1.25rem 0 1.5rem; }
-.services-page .service-types { padding: 0 var(--gutter) 2.5rem; color: var(--ink); background: var(--white); }
-.services-page .service-types__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; width: min(100%, var(--page)); }
-.services-page .service-type { min-height: 33.5rem; padding: 2rem; color: var(--ink); background: var(--paper); border: 0; border-radius: .75rem; text-align: center; text-decoration: none; }
-.services-page .service-type__media { width: 100%; height: 23rem; object-fit: cover; }
-.services-page .service-type h2 { max-width: none; margin: 1.25rem 0 .6rem; font-size: 1.5rem; line-height: 1; letter-spacing: -.025em; text-transform: none; }
-.services-page .service-type p { max-width: 32rem; margin: 0 auto; font-size: .9rem; }
+.services-page .location-grid { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: .75rem; align-items: start; }
+.services-page .location-card { grid-column: span 5; display: flex; flex-direction: column; min-height: 0; padding: 1rem; background: var(--paper); border-radius: .5rem; }
+.services-page .location-card[hidden] { display: none; }
+.services-page .location-tags { display: flex; flex-wrap: wrap; gap: .4rem; min-height: 1.5rem; }
+.services-page .location-tags span { padding: .25rem .55rem; color: var(--muted); background: var(--white); border-radius: .2rem; font-size: .65rem; }
+.services-page .location-heading { display: flex; justify-content: space-between; gap: .65rem; align-items: center; margin-top: .8rem; }
+.services-page .location-heading h3 { display: flex; align-items: center; min-width: 0; margin: 0; font-size: 1.15rem; line-height: 1.05; }
+.services-page .location-heading h3 img { flex: 0 0 auto; width: 1.55rem; height: 1.55rem; margin-right: .5rem; object-fit: contain; }
+.services-page .location-heading > a { flex: 0 0 auto; padding: .55rem .7rem; background: var(--white); font-size: .72rem; font-weight: 800; }
+.services-page .location-place { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0 0; color: var(--muted); font-size: .82rem; }
+.services-page .location-place strong { color: var(--blue); }
+.services-page .location-places { display: grid; gap: .3rem; margin: 0; }
+.services-page .location-phone { display: grid; gap: .12rem; margin: .8rem 0 0; font-size: .85rem; }
+.services-page .location-phone small { font-size: .68rem; font-weight: 700; }
+.services-page .location-card--partner,
+.services-page .location-card--chain { position: relative; grid-column: span 3; margin-top: 1.65rem; }
+.services-page .partner-label { position: absolute; top: -1.45rem; left: 0; margin: 0; color: var(--white); font-size: .72rem; font-weight: 700; }
+.services-page .partner-label::before { content: "•"; margin-right: .45rem; }
+.services-page .location-chain-logo { width: 100%; height: 3.5rem; margin: 1rem 0 .35rem; object-fit: contain; }
 ```
 
-- [ ] **Step 4: Check the top structure**
+At `max-width: 75rem`, replace the current Services location-grid override with:
+
+```css
+.services-page .location-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.services-page .location-card { grid-column: span 3; }
+.services-page .location-card--partner,
+.services-page .location-card--chain { grid-column: span 2; }
+```
+
+Remove the current one-column `.location-grid` rule from the `max-width: 62rem` block. In the `max-width: 48rem` block, add:
+
+```css
+.services-page .location-grid { grid-template-columns: 1fr; }
+.services-page .location-card,
+.services-page .location-card--partner,
+.services-page .location-card--chain { grid-column: auto; }
+```
+
+- [ ] **Step 6: Run the directory tests**
 
 ```bash
-python3 -c "from pathlib import Path; h=Path('servicios/index.html').read_text(); assert 'services-hero__media' not in h; assert h.count('service-type__media') == 3; assert h.count('<site-header>') == 1; assert h.count('<site-footer>') == 1"
+node --test tests/services-filter.test.js tests/services-layout.test.js
 ```
 
-Expected: exit code 0.
+Expected: all tests pass and the HTML inventory is 162.
 
-### Task 2: Compact directory cards
+- [ ] **Step 7: Commit the card variants**
+
+```bash
+git add servicios/index.html styles.css tests/services-layout.test.js 'Bajaj Ecuador_files/services/chain-espana.webp' 'Bajaj Ecuador_files/services/chain-jaher.webp' 'Bajaj Ecuador_files/services/chain-cresa.webp' 'Bajaj Ecuador_files/services/chain-la-ganga.png' 'Bajaj Ecuador_files/services/chain-marcimex.webp' 'Bajaj Ecuador_files/services/chain-unicomer.webp' 'Bajaj Ecuador_files/services/chain-unnoparts.webp'
+git commit -m "feat: complete services directory cards"
+```
+
+### Task 3: Reproduce the video, Contact, and FAQ sections
 
 **Files:**
-- Modify: `styles.css:470-504`
-- Modify: `styles.css:631-712`
+- Modify: `tests/services-layout.test.js`
+- Modify: `servicios/index.html:254-285`
+- Modify: `styles.css:510-551`
+- Modify: `styles.css:696-704`
+- Create: `Bajaj Ecuador_files/services/support.mp4`
 
 **Interfaces:**
-- Consumes: existing location-card markup and `hidden` filtering state from `services.js`.
-- Produces: compact three/two/one-column cards without changing data or filtering.
+- Consumes: existing `.home-video` reduced-motion behavior in untouched `app.js`, shared `.button`, native `<details>`, and existing contact links/copy.
+- Produces: local autoplay video banner, blue Contact cards, and white two-column FAQ.
 
-- [ ] **Step 1: Apply compact card metrics**
+- [ ] **Step 1: Write failing structure tests**
 
-Apply these compact rules:
+Append:
 
-```css
-.services-page .location-card { min-height: 11.5rem; padding: .85rem; }
-.services-page .location-heading { gap: .5rem; margin-top: .65rem; }
-.services-page .location-heading h3 { font-size: 1rem; }
-.services-page .location-heading > a { padding: .5rem .65rem; }
-.services-page .location-places { margin: .65rem 0 0; }
-.services-page .location-phone { margin: .65rem 0 0; }
-.services-page .location-card--partner { min-height: 11.5rem; }
-.services-page .partner-label { margin: .65rem 0 0; }
+```js
+test('usa el video local y las secciones inferiores de la referencia', () => {
+  assert.match(html, /<video class="home-video" autoplay muted loop playsinline/);
+  assert.match(html, /services\/support\.mp4/);
+  assert.match(html, /class="contact-section"/);
+  assert.match(html, /class="faq-section"/);
+  assert.match(html, /button button--blue" href="\.\.\/cotizar\/">Cotizar/);
+});
 ```
 
-- [ ] **Step 2: Preserve variable-height partner cards**
-
-Keep the CSS above at `min-height: 11.5rem` rather than setting `height`; `.location-card--partner` will therefore grow with `.location-places`. Do not edit any `data-*` attribute in `servicios/index.html`.
-
-- [ ] **Step 3: Correct responsive columns**
-
-Use these existing breakpoint blocks:
-
-```css
-@media (max-width: 75rem) {
-  .services-page .location-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 62rem) {
-  .services-page .service-types__grid { grid-template-columns: 1fr; }
-  .services-page .directory-layout { grid-template-columns: 13rem minmax(0, 1fr); }
-}
-
-@media (max-width: 48rem) {
-  .services-page .directory-layout,
-  .services-page .location-grid { grid-template-columns: 1fr; }
-}
-```
-
-- [ ] **Step 4: Run filter regression tests**
+- [ ] **Step 2: Run the test and confirm it fails**
 
 ```bash
-node --test tests/services-filter.test.js
+node --test tests/services-layout.test.js
 ```
 
-Expected: 3 tests pass and 0 fail.
+Expected: failure because the support section still uses an image.
 
-### Task 3: Verify and commit the visual correction
+- [ ] **Step 3: Download the supplied video locally**
+
+```bash
+curl -L 'https://assets.cdn.filesafe.space/FPRaVFw7tx93l0a2mBcd/media/69b493f2fc51281d028123b6.mp4' -o 'Bajaj Ecuador_files/services/support.mp4'
+```
+
+Expected: `file 'Bajaj Ecuador_files/services/support.mp4'` identifies an MP4 video.
+
+- [ ] **Step 4: Replace the support image with native video**
+
+Use:
+
+```html
+<section class="support-banner">
+  <video class="home-video" autoplay muted loop playsinline preload="metadata" poster="../Bajaj Ecuador_files/services/support.jpg"><source src="../Bajaj Ecuador_files/services/support.mp4" type="video/mp4"></video>
+  <div class="support-banner__overlay page-width">
+    <p class="eyebrow">Servicio BAJAJ</p>
+    <h2>Respaldo que se siente en cada rodada</h2>
+    <a class="button button--light" href="../cotizar/">Cotizar <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+```
+
+- [ ] **Step 5: Correct the FAQ emphasis and button**
+
+Change the FAQ heading and button to:
+
+```html
+<h2><em>¿Tienes preguntas?</em><br>Tenemos respuestas.</h2>
+<a class="button button--blue" href="../cotizar/">Cotizar <span aria-hidden="true">→</span></a>
+```
+
+Keep the five existing `<details>` elements and all current Contact links unchanged.
+
+- [ ] **Step 6: Implement the three supplied layouts**
+
+Replace the Services support/contact/FAQ rules with:
+
+```css
+.services-page .support-banner { position: relative; min-height: clamp(30rem, 42vw, 48rem); margin: 1.25rem; color: var(--white); background: var(--ink); border-radius: .75rem; overflow: hidden; }
+.services-page .support-banner .home-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.services-page .support-banner::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, .38); }
+.services-page .support-banner__overlay { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.25rem; min-height: clamp(30rem, 42vw, 48rem); text-align: center; }
+.services-page .support-banner h2 { max-width: 28ch; margin: 0; font-size: clamp(2rem, 3.2vw, 3.4rem); line-height: 1; letter-spacing: -.04em; text-transform: none; }
+
+.services-page .contact-section { position: relative; padding-block: var(--section); color: var(--white); background: var(--blue); overflow: hidden; }
+.services-page .contact-section::before { content: ''; position: absolute; inset: 0; background: url("Bajaj Ecuador_files/68d45006e42304feb74e30e3_Hero B Background.png") center / min(62rem, 80%) 115% no-repeat; filter: invert(1); opacity: .45; }
+.services-page .contact-section .page-width { position: relative; z-index: 1; }
+.services-page .contact-section .eyebrow { text-align: center; }
+.services-page .contact-section h2 { max-width: 24ch; margin: 1rem auto 0; font-size: clamp(2.5rem, 4vw, 4.25rem); line-height: .95; letter-spacing: -.05em; text-align: center; text-transform: none; }
+.services-page .contact-section h2 em { display: inline; color: inherit; }
+.services-page .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; width: min(100%, 70rem); margin: 4rem auto 0; }
+.services-page .contact-card { min-height: 16rem; padding: 2rem; background: var(--blue-dark); border: 0; border-radius: .75rem; }
+.services-page .contact-icon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; color: var(--white); border: 2px solid currentColor; font-size: 1rem; }
+.services-page .contact-card h3 { margin: 2rem 0 .5rem; font-size: 1.4rem; text-transform: none; }
+.services-page .contact-card p { margin: 0; color: rgba(255,255,255,.72); }
+.services-page .contact-card a { display: inline-flex; align-items: center; gap: .75rem; margin-top: 1.5rem; padding: .75rem 1rem; color: var(--ink); background: var(--white); border: 0; border-radius: .5rem; font-size: .78rem; font-weight: 700; }
+
+.services-page .faq-section { padding-block: var(--section); color: var(--ink); background: var(--white); }
+.services-page .faq-layout { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(3rem, 8vw, 8rem); }
+.services-page .faq-intro { position: static; }
+.services-page .faq-intro h2 { margin: 1rem 0 1.5rem; font-size: clamp(2.3rem, 4vw, 3.5rem); line-height: .96; letter-spacing: -.04em; text-transform: none; }
+.services-page .faq-intro h2 em { display: inline; color: inherit; font-weight: 400; }
+.services-page .faq-intro > p:not(.eyebrow) { max-width: 24rem; margin: 0 0 1.25rem; color: var(--muted); }
+.services-page .faq-list { display: grid; gap: .5rem; border: 0; }
+.services-page .faq-list details { background: var(--paper); border: 0; border-radius: .75rem; }
+.services-page .faq-list summary { display: grid; grid-template-columns: 1fr auto; gap: 2rem; padding: 1.7rem 2rem; list-style: none; cursor: pointer; font-size: 1rem; font-weight: 700; }
+.services-page .faq-list summary span { color: var(--ink); font-size: 1.6rem; line-height: .7; transition: transform .2s ease; }
+.services-page .faq-list details[open] summary span { transform: rotate(45deg); }
+.services-page .faq-list details p { max-width: 45rem; margin: 0; padding: 0 4rem 1.7rem 2rem; color: var(--muted); }
+```
+
+Replace the current Services support/contact/FAQ rules inside `max-width: 48rem` with:
+
+```css
+.services-page .support-banner { min-height: 28rem; margin: .75rem; }
+.services-page .support-banner__overlay { min-height: 28rem; padding: 2rem 1rem; }
+.services-page .contact-grid,
+.services-page .faq-layout { grid-template-columns: 1fr; }
+.services-page .contact-card { min-height: 0; padding: 1.5rem; }
+.services-page .faq-intro { position: static; }
+```
+
+- [ ] **Step 7: Run structure and syntax tests**
+
+```bash
+node --test tests/services-filter.test.js tests/services-layout.test.js
+node --check services.js
+node --check app.js
+```
+
+Expected: all tests pass and both syntax checks exit 0.
+
+- [ ] **Step 8: Commit the lower sections**
+
+```bash
+git add servicios/index.html styles.css tests/services-layout.test.js 'Bajaj Ecuador_files/services/support.mp4'
+git commit -m "feat: match services support sections"
+```
+
+### Task 4: Verify the complete Services page
 
 **Files:**
 - Test: `servicios/index.html`
 - Test: `styles.css`
 - Test: `services.js`
+- Test: all files in `Bajaj Ecuador_files/services/`
 
 **Interfaces:**
-- Consumes: completed Tasks 1 and 2.
-- Produces: verified Services page on `feat/static-replica`.
+- Consumes: completed Tasks 1-3.
+- Produces: browser-verified Services page on `feat/static-replica` with no shared-file changes.
 
-- [ ] **Step 1: Run static checks**
+- [ ] **Step 1: Run the complete static verification**
 
 ```bash
-node --check app.js
+node --test tests/services-filter.test.js tests/services-layout.test.js
 node --check services.js
-python3 -c "from pathlib import Path; h=Path('servicios/index.html').read_text(); assert h.count('class=\"location-card') == 155"
+node --check app.js
+python3 -c "from pathlib import Path; h=Path('servicios/index.html').read_text(); assert h.count('class=\"location-card') == 162; assert h.count('location-card--chain') == 7; assert h.count('<site-header>') == 1; assert h.count('<site-footer>') == 1"
 git diff --check
+git status --short
 ```
 
-Expected: every command exits 0.
+Expected: tests pass, checks exit 0, and status contains no changes to `app.js` or shared menu/footer files.
 
-- [ ] **Step 2: Verify in the browser**
+- [ ] **Step 2: Verify filtering in the browser**
 
-Serve the worktree on port 4173. At 1280px or wider, confirm a centered hero, three image cards, three compact location columns, working search/clear/filter controls, and shared header/footer. At 390px, confirm one-column sections and the shared mobile menu. Confirm no console errors.
+At `http://127.0.0.1:4173/servicios/`, select Azuay and confirm non-Azuay cards have both `hidden === true` and computed `display === "none"`. Confirm the visible count and active filter label update; repeat with Taller, search text, and Limpiar todo.
 
-- [ ] **Step 3: Commit only the Services visual correction**
+- [ ] **Step 3: Verify the supplied desktop references**
 
-```bash
-git add servicios/index.html styles.css \
-  'Bajaj Ecuador_files/services/repuestos.webp'
-git commit -m "fix: match services layout reference"
-```
+At 1440px or wider, confirm regular cards use three columns, chain/distributor cards use five, text is legible, and cards use content-driven height. Confirm the inset rounded video, centered overlay, blue Contact section with three dark cards, and white two-column FAQ.
+
+- [ ] **Step 4: Verify responsive behavior and runtime health**
+
+At 390px, confirm one-column cards, Contact, and FAQ with no horizontal overflow. Confirm the video loads, native FAQ accordions open, the shared menu/footer remain unchanged, the server returns HTTP 200, and the console has no errors.
