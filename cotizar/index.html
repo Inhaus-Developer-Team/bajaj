@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Completa el formulario para cotizar tu moto Bajaj y aplicar a financiamiento.">
+  <title>Cotizar | Bajaj Ecuador</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script defer src="../app.js"></script>
+</head>
+<body class="body-gray">
+  <site-header></site-header>
+  <main>
+    <section id="Cotizar" class="section last cotizar">
+      <div class="container cotizar">
+        <div class="pricing-hero---heading cotizar">
+          <div class="pricing-hero---header">
+            <div class="label-wrapper">
+              <div class="dot black"></div>
+              <p class="label">Tu Bajaj más cerca de ti</p>
+            </div>
+            <h1 class="heading-3">Cotizar</h1>
+          </div>
+          <div class="pricing-hero---paragraph">
+            <p class="black-60">Completa este formulario para empezar el proceso o aplicar a un crédito. Un asesor se contactará!</p>
+          </div>
+        </div>
+        <div class="details-b---wrapper extra cotizar">
+          <div class="contact---block-form invert">
+            <div class="contact---form">
+              <form id="wf-form-Formulario-Bajaj-Webflow" data-quote-form method="POST" novalidate>
+                <!-- Hidden inputs replicating the Bajaj platform API expectations -->
+                <input type="hidden" name="canal" value="7">
+                <input type="hidden" name="medio" value="5">
+                <input type="hidden" name="tipo_integracion" value="0">
+                <input type="hidden" name="direccion" value="0">
+                <input type="hidden" name="plataforma" value="web">
+                <input type="hidden" name="codciudad" value="">
+                <input type="hidden" name="cod_forma_pago" value="">
+                <input type="hidden" name="ciudadnombre" value="">
+                <input type="hidden" name="forma_pago_dato" value="">
+                <input type="hidden" name="tiempo_compra_nombre" value="">
+
+                <div class="form-block-wrapper">
+                  <div class="form-block">
+                    <label for="nombre" class="label">Nombre</label>
+                    <input class="text-field gris" name="nombre" type="text" id="nombre" required>
+                  </div>
+                  <div class="form-block">
+                    <label for="apellido" class="label">Apellido</label>
+                    <input class="text-field gris" name="apellido" type="text" id="apellido" required>
+                  </div>
+                </div>
+
+                <div class="form-block">
+                  <label for="cedula" class="label">Cédula</label>
+                  <input class="text-field gris" name="cedula" type="text" id="cedula" required>
+                </div>
+
+                <div class="form-block-wrapper">
+                  <div class="form-block">
+                    <label for="telefono" class="label">Teléfono</label>
+                    <input class="text-field gris" name="telefono" type="tel" id="telefono" required>
+                  </div>
+                  <div class="form-block">
+                    <label for="email" class="label">Email</label>
+                    <input class="text-field gris" name="email" type="email" id="email" required>
+                    <div id="mensaje-email" class="validation-message"></div>
+                  </div>
+                </div>
+
+                <div class="form-block-wrapper">
+                  <div class="form-block">
+                    <label for="ciudad" class="label">Selecciona tu ciudad</label>
+                    <div class="select-wrapper">
+                      <select id="ciudad" name="ciudad" required class="select-field">
+                        <option value="901">GUAYAQUIL</option>
+                        <option value="701">MACHALA</option>
+                        <option value="1701">QUITO</option>
+                        <option value="101" selected>CUENCA</option>
+                        <option value="910">MILAGRO</option>
+                        <option value="1301">PORTOVIEJO</option>
+                        <option value="1308">MANTA</option>
+                        <option value="2301">SANTO DOMINGO</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-block">
+                    <label for="codproducto" class="label">Modelo de interés</label>
+                    <div class="select-wrapper">
+                      <select id="codproducto" name="codproducto" required class="select-field">
+                        <option value="">Seleccione una...</option>
+                        <option value="2343">PULSAR N125</option>
+                        <option value="2330">PULSAR NS 160</option>
+                        <option value="2297">PULSAR 180 Fl</option>
+                        <option value="2293">PULSAR NS 200</option>
+                        <option value="2290">PULSAR NS 200 Fl</option>
+                        <option value="2298">PULSAR N250</option>
+                        <option value="2301">PULSAR NS400z</option>
+                        <option value="2300">CT 100 ES</option>
+                        <option value="2295">PLATINA 100</option>
+                        <option value="2291">CT 125 PRO</option>
+                        <option value="2292">DISCOVER 125 ST</option>
+                        <option value="2296">DOMINAR 250</option>
+                        <option value="2294">DOMINAR 400</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-block-wrapper">
+                  <div class="form-block">
+                    <label for="tiempo_compra" class="label">Tiempo de compra</label>
+                    <div class="select-wrapper">
+                      <select id="tiempo_compra" name="tiempo_compra" required class="select-field">
+                        <option value="">Seleccione una...</option>
+                        <option value="25">DE FORMA INMEDIATA</option>
+                        <option value="26">EN LOS PRÓXIMOS 15 DÍAS</option>
+                        <option value="27">EN 30 DÍAS</option>
+                        <option value="28">MÁS DE 30 DÍAS</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-block">
+                    <label for="forma_pago" class="label">Forma de pago</label>
+                    <div class="select-wrapper">
+                      <select id="forma_pago" name="forma_pago" required class="select-field">
+                        <option value="">Seleccione una...</option>
+                        <option value="9">Contado</option>
+                        <option value="10">Crédito</option>
+                        <option value="11">Tarjeta De Crédito</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Conditional credit fields wrapper -->
+                <div id="credit-fields" class="credit-fields" style="display: none;">
+                  <div class="form-block">
+                    <label for="entrada" class="label">Entrada</label>
+                    <input class="text-field" name="entrada" placeholder="$" type="number" id="entrada">
+                  </div>
+                  <div class="form-block">
+                    <label for="plazo" class="label">Plazo</label>
+                    <div class="select-wrapper">
+                      <select id="plazo" name="plazo" class="select-field">
+                        <option value="">Seleccione una...</option>
+                        <option value="20">12 meses</option>
+                        <option value="21">18 meses</option>
+                        <option value="22">24 meses</option>
+                        <option value="23">26 meses</option>
+                        <option value="24">28 meses</option>
+                        <option value="25">30 meses</option>
+                        <option value="26">36 meses</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-block">
+                    <label for="ingreso" class="label">Ingreso</label>
+                    <input class="text-field" name="ingreso" placeholder="$" type="number" id="ingreso">
+                  </div>
+                </div>
+
+                <label for="notas" class="label">Notas a tener en cuenta antes del contacto</label>
+                <textarea id="notas" name="notas" class="text-field area" rows="4"></textarea>
+
+                <div class="checkboxes-wrapper">
+                  <label class="form-checkbox-field">
+                    <input type="checkbox" name="terminos" id="terminos" required>
+                    <span class="checkbox-label">Al suscribirse, acepta nuestras <a href="../politicas/aviso-de-privacidad/" target="_blank">políticas de privacidad</a> y proporciona su consentimiento para recibir actualizaciones.</span>
+                  </label>
+                  <label class="form-checkbox-field">
+                    <input type="checkbox" name="newsletter" id="newsletter">
+                    <span class="checkbox-label">Suscripción al NewsLetter</span>
+                  </label>
+                </div>
+
+                <button type="submit" class="button button--blue submit-button" disabled>Enviar</button>
+              </form>
+              <div class="success-message" data-form-success role="status" hidden>
+                <strong>¡Gracias! Hemos recibido tu información.</strong><br><br>
+                Enviamos a tu correo proporcionado la cotización solicitada. Adicionalmente, un asesor se comunicará contigo pronto para brindarte detalles sobre precios, planes de financiamiento y disponibilidad del modelo de tu interés.
+              </div>
+              <div class="error-message" data-form-error role="status" hidden>
+                ¡Ups! Algo salió mal al procesar el formulario. Por favor, revisa los campos e inténtalo nuevamente.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <site-footer></site-footer>
+</body>
+</html>
