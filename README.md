@@ -1,21 +1,23 @@
-# Replica Bajaj Ecuador
+# Réplica estática de Bajaj Ecuador
 
-Este proyecto es una réplica estática fiel del sitio oficial de **Bajaj Ecuador** (www.bajajecuador.com), reconstruida con HTML semántico, CSS vainilla, y JavaScript puro.
+Copia local del sitio público de Bajaj Ecuador, actualizada el 1 de diciembre de 2026. Incluye 69 páginas vigentes, 13 fichas de motos, el blog, cotizaciones, el directorio de servicios, el seguro y las políticas. Se mantienen seis rutas antiguas que redirigen a contenido vigente.
 
-## Características
+## Cómo verla
 
-- **Catálogo de Modelos**: Páginas de detalle para cada motocicleta (Pulsar, Dominar, CT, Platina, Discover) con tablas comparativas dinámicas.
-- **Flujo de Cotización**: Formulario de cotización unificado con preselección de modelo y redirecciones inteligentes.
-- **Centro de Atención**: Listado y filtros de talleres autorizados y puntos de venta a nivel nacional.
-- **Seguro Antirrobo**: Página dedicada con información de seguros y formularios de contacto.
-- **Blog**: Artículos de la marca organizados por categorías (Noticias, Guías, Artículos).
+Desde la raíz del repositorio, ejecuta:
 
-## Cómo ejecutar localmente
-
-Puedes levantar un servidor web local utilizando Python en la raíz del proyecto:
-
-```bash
+```sh
 python3 -m http.server 8000
 ```
 
-Luego abre [http://localhost:8000](http://localhost:8000) en tu navegador.
+Abre <http://localhost:8000/>. Los estilos, fuentes, fotografías, nueve videos MP4 y scripts de presentación se sirven desde `assets/site/`. Los videos publicados solo en YouTube se abren allí en lugar de cargarse como incrustaciones.
+
+La réplica no ejecuta analítica ni envía datos de cotización, boletín o seguros. Para completar esos trámites, utiliza el sitio oficial. Los enlaces a mapas y redes sociales también abren sus destinos oficiales.
+
+## Verificación
+
+```sh
+node --test tests/*.test.js
+```
+
+Las pruebas comprueban rutas, recursos locales, el catálogo, el directorio y las restricciones de red y formularios.
