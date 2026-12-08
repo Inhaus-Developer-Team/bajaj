@@ -6,6 +6,7 @@ const { existsSync, readFileSync, readdirSync } = require("node:fs");
 const { join } = require("node:path");
 
 const origin = "https://replica.test";
+const curbe = "https://bajaj.contact.forms.curbe.com.ec";
 const pages = readdirSync(".", { recursive: true }).filter(
   (file) => file.endsWith("index.html") && !file.startsWith("."),
 );
@@ -29,7 +30,7 @@ test("internal links and all referenced media resolve from the checkout", () => 
   for (const file of pages) {
     const html = read(file);
     const base = new URL(file, origin);
-    for (const [, type, value] of html.matchAll(/\b(src|srcset|poster|href)="([^"]+)"/g)) {
+    for (const [, type, value] of html.replace(/<iframe\b[^>]*>/g, "").matchAll(/\b(src|srcset|poster|href)="([^"]+)"/g)) {
       const urls = type === "srcset" ? value.split(/,\s*/).map((part) => part.split(/\s+/)[0]) : [value];
       for (const source of urls) {
         if (source.startsWith("data:") || source.startsWith("#")) continue;
@@ -56,12 +57,20 @@ test("localized stylesheets retain valid integrity hashes", () => {
   }
 });
 
-test("snapshot pages cannot submit data or load tracking and embedded forms", () => {
+test("host pages cannot submit forms or embed unrelated providers", () => {
   for (const file of pages) {
     const html = read(file);
     assert.match(html, /form-action 'none'/, file);
-    assert.match(html, /frame-src 'none'/, file);
-    assert.doesNotMatch(html, /googletagmanager|js\.hs-scripts|hotjar|<iframe\b/i, file);
+    const frames = [...html.matchAll(/<iframe\b[^>]*>/g)];
+    const policy = html.match(/frame-src ([^;]+)/)?.[1];
+    assert.equal(policy, frames.length ? curbe : "'none'", file);
+    for (const [tag] of frames) {
+      const src = tag.match(/\bsrc="([^"]+)"/)?.[1];
+      assert.equal(new URL(src).origin, curbe, file);
+      assert.match(tag, /\btitle="[^"]+"/, file);
+      assert.doesNotMatch(tag, /\bsrcdoc=/, file);
+    }
+    assert.doesNotMatch(html, /googletagmanager|js\.hs-scripts|hotjar/i, file);
   }
   assert.match(read("cotizar/index.html"), /<fieldset\b[^>]*\bdisabled\b/);
 });
