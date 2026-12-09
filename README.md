@@ -10,7 +10,7 @@ Desde la raíz del repositorio, ejecuta:
 python3 -m http.server 8000
 ```
 
-Abre <http://localhost:8000/>. Los estilos, fuentes, fotografías, nueve videos MP4 y scripts de presentación se sirven desde `assets/site/`. Los videos publicados solo en YouTube se abren allí en lugar de cargarse como incrustaciones.
+Abre <http://localhost:8000/>. Los estilos, fuentes, fotografías, nueve videos MP4 y scripts de presentación se sirven desde `assets/site/`. El botón «Ver video» abre el reproductor de YouTube dentro de la página, sin redirigir al visitante.
 
 El boletín, el seguro, las cotizaciones por modelo y las solicitudes de fichas técnicas usan los formularios incrustados de Curbe. Las 14 rutas de cotización por modelo se mantienen como enlaces directos, sin agregarlas al menú.
 
