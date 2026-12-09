@@ -18,3 +18,8 @@
   margin-inline: auto;
   padding: 1.5rem;
 }
+
+.campaign-video-player {
+  border: 0;
+  border-radius: 12px;
+}

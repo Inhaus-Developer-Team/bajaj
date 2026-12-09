@@ -7,6 +7,7 @@ const { join } = require("node:path");
 
 const origin = "https://replica.test";
 const curbe = "https://bajaj.contact.forms.curbe.com.ec";
+const youtubeEmbed = "https://www.youtube-nocookie.com/embed/cM_bhYyDAcs";
 const pages = readdirSync(".", { recursive: true }).filter(
   (file) => file.endsWith("index.html") && !file.startsWith("."),
 );
@@ -71,13 +72,35 @@ test("localized stylesheets retain valid integrity hashes", () => {
   }
 });
 
+test("campaign video buttons open the embedded player without leaving the page", () => {
+  let count = 0;
+  for (const file of pages) {
+    const html = read(file);
+    for (const [button, config] of html.matchAll(/<a\b[^>]*\bclass="[^"]*play-pause-button[^"]*"[^>]*>([\s\S]*?)<\/a>/g)) {
+      const openingTag = button.slice(0, button.indexOf(">"));
+      assert.match(openingTag, /\bw-lightbox\b/, file);
+      assert.match(openingTag, /href="#"/, file);
+      assert.doesNotMatch(openingTag, /target=/, file);
+      const json = config.match(/<script\b[^>]*class="w-json"[^>]*>([\s\S]+?)<\/script>/)?.[1];
+      const { items: [item] } = JSON.parse(json);
+      assert.equal(item.type, "video", file);
+      assert.equal(item.width / item.height, 16 / 9, file);
+      assert.equal(item.html.match(/<iframe\b[^>]*\bsrc="([^"]+)"/)?.[1], youtubeEmbed, file);
+      count += 1;
+    }
+  }
+  assert.equal(count, 15);
+});
+
 test("host pages cannot submit forms or embed unrelated providers", () => {
   for (const file of pages) {
     const html = read(file);
     assert.match(html, /form-action 'none'/, file);
     const frames = [...html.matchAll(/<iframe\b[^>]*>/g)];
     const policy = html.match(/frame-src ([^;]+)/)?.[1];
-    assert.equal(policy, frames.length ? curbe : "'none'", file);
+    const providers = frames.length ? [curbe] : [];
+    if (html.includes(youtubeEmbed)) providers.push(new URL(youtubeEmbed).origin);
+    assert.equal(policy, providers.join(" ") || "'none'", file);
     for (const [tag] of frames) {
       const src = tag.match(/\bsrc="([^"]+)"/)?.[1];
       assert.equal(new URL(src).origin, curbe, file);
