@@ -1,0 +1,20 @@
+.snapshot-disabled {
+  display: contents;
+}
+
+.snapshot-notice,
+.curbe-newsletter {
+  margin-block: 1rem;
+}
+
+.curbe-form {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+.curbe-direct {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 1.5rem;
+}
