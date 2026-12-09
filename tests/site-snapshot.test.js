@@ -12,6 +12,20 @@ const pages = readdirSync(".", { recursive: true }).filter(
 );
 const read = (file) => readFileSync(file, "utf8");
 
+function* localResourceAttributes(html) {
+  for (const [tag, name] of html.matchAll(/<([a-z][\w:-]*)\b(?:[^<>"']|"[^"]*"|'[^']*')*>/gi)) {
+    if (name.toLowerCase() === "iframe") continue;
+    for (const [, type, value] of tag.matchAll(/\b(src|srcset|poster|href)="([^"]+)"/g)) {
+      yield [type, value];
+    }
+  }
+}
+
+test("the local resource scan skips iframe attributes without dropping image references", () => {
+  const markup = '<iframe title="Width > 0" src="https://example.test/form"></iframe><img src="photo.webp">';
+  assert.deepEqual([...localResourceAttributes(markup)], [["src", "photo.webp"]]);
+});
+
 test("includes the live motorcycle catalog and current editorial snapshot", () => {
   assert.match(read("index.html"), /Avanzar con\s*<br[^>]*>\s*seguridad y car(?:á|&aacute;)cter/);
   const models = pages.filter((file) => /^modelos\/[^/]+\/index\.html$/.test(file));
@@ -30,7 +44,7 @@ test("internal links and all referenced media resolve from the checkout", () => 
   for (const file of pages) {
     const html = read(file);
     const base = new URL(file, origin);
-    for (const [, type, value] of html.replace(/<iframe\b[^>]*>/g, "").matchAll(/\b(src|srcset|poster|href)="([^"]+)"/g)) {
+    for (const [type, value] of localResourceAttributes(html)) {
       const urls = type === "srcset" ? value.split(/,\s*/).map((part) => part.split(/\s+/)[0]) : [value];
       for (const source of urls) {
         if (source.startsWith("data:") || source.startsWith("#")) continue;
